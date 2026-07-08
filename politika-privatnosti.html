@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Politika privatnosti Miroslava Škore — kako prikupljamo, koristimo i štitimo vaše osobne podatke, te kako koristimo kolačiće.">
+<link rel="canonical" href="https://skoro.hr/politika-privatnosti.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Miroslav Škoro">
+<meta property="og:url" content="https://skoro.hr/politika-privatnosti.html">
+<meta property="og:title" content="Politika privatnosti — Miroslav Škoro">
+<meta property="og:description" content="Politika privatnosti Miroslava Škore — kako prikupljamo, koristimo i štitimo vaše osobne podatke.">
+<meta property="og:image" content="https://skoro.hr/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Politika privatnosti — Miroslav Škoro">
+<meta name="twitter:description" content="Politika privatnosti Miroslava Škore — kako prikupljamo, koristimo i štitimo vaše osobne podatke.">
+<meta name="twitter:image" content="https://skoro.hr/og-image.jpg">
+<title>Politika privatnosti — Miroslav Škoro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Barlow+Condensed:wght@300;400;500;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --red: #C8102E;
+  --black: #080808;
+  --dark: #0f0f10;
+  --white: #f4f0ed;
+  --off: #f5f5f3;
+  --text: #1a1a1a;
+  --nav-h: 120px;
+}
+
+html { font-size: 16px; scroll-behavior: smooth; }
+body { font-family: 'Barlow', sans-serif; background: var(--off); }
+
+a { color: var(--red); }
+a:hover { color: #9a0c23; }
+
+/* ─── NAVBAR ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  z-index: 1000;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 40px;
+  background: var(--dark);
+  border-bottom: 1px solid rgba(244,240,237,0.09);
+}
+.nav-left { display: flex; align-items: center; }
+.nav-right { display: flex; align-items: center; justify-content: flex-end; }
+.nav-brand {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 2px;
+  text-decoration: none; justify-self: center;
+}
+.nav-brand-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--white); line-height: 1;
+}
+.nav-signature { height: 28px; width: auto; display: block; opacity: 0.88; }
+.hamburger {
+  display: flex; flex-direction: column;
+  gap: 5px; cursor: pointer; padding: 8px;
+  background: none; border: none;
+}
+.hamburger span {
+  display: block; width: 24px; height: 1.5px;
+  background: var(--white);
+  transition: transform 0.3s, opacity 0.3s;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* Drawer */
+.drawer-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+  z-index: 1050; opacity: 0; pointer-events: none; transition: opacity 0.4s;
+}
+.drawer-backdrop.open { opacity: 1; pointer-events: all; }
+.nav-drawer {
+  position: fixed; top: 0; left: 0; bottom: 0; width: 300px;
+  background: var(--dark); z-index: 1100;
+  display: flex; flex-direction: column;
+  padding: 120px 48px 48px; gap: 36px;
+  transform: translateX(-100%);
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border-right: 1px solid rgba(244,240,237,0.06);
+}
+.nav-drawer.open { transform: translateX(0); }
+.drawer-close {
+  position: absolute; top: 36px; right: 28px;
+  background: none; border: none; cursor: pointer;
+  color: rgba(244,240,237,0.6); font-size: 22px; transition: color 0.2s;
+}
+.drawer-close:hover { color: var(--white); }
+.drawer-socials { display: flex; gap: 24px; margin-top: 28px; }
+.drawer-socials a { color: rgba(244,240,237,0.45); transition: color 0.2s; display: flex; align-items: center; }
+.drawer-socials a:hover { color: var(--red); }
+.drawer-socials svg { width: 20px; height: 20px; }
+.drawer-link {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 600;
+  color: rgba(244,240,237,0.65);
+  text-decoration: none; letter-spacing: 0.03em; transition: color 0.2s;
+}
+.drawer-link:hover, .drawer-link.active { color: var(--white); }
+
+/* ─── DARK HEADER ─── */
+.page-hero {
+  background: var(--dark);
+  position: relative;
+  overflow: hidden;
+  padding: calc(var(--nav-h) + 80px) 40px 56px;
+  text-align: center;
+}
+.hero-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.36em; text-transform: uppercase;
+  color: var(--red); margin-bottom: 18px; display: block;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 6vw, 68px); font-weight: 700;
+  letter-spacing: 0.03em; color: var(--white);
+  line-height: 1.05; margin-bottom: 14px;
+}
+.hero-subtitle {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px; font-weight: 400;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  color: rgba(244,240,237,0.55);
+}
+.hero-rule { width: 40px; height: 1px; background: var(--red); margin: 28px auto 0; }
+
+/* ─── DOC BODY ─── */
+.doc-section {
+  background: var(--off);
+  padding: 64px 40px 40px;
+}
+.doc-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 56px;
+  align-items: start;
+}
+@media (max-width: 760px) {
+  .doc-inner { grid-template-columns: 1fr; gap: 0; }
+  .doc-toc { display: none; }
+}
+
+.doc-toc {
+  position: sticky; top: calc(var(--nav-h) + 24px);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.doc-toc-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
+  color: rgba(26,26,26,0.4); margin-bottom: 4px;
+}
+.doc-toc a {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; font-weight: 500; letter-spacing: 0.02em;
+  color: rgba(26,26,26,0.65);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.doc-toc a:hover { color: var(--red); }
+
+.doc-content { padding-bottom: 40px; }
+.doc-block { margin-bottom: 48px; scroll-margin-top: calc(var(--nav-h) + 24px); }
+.doc-block:last-child { margin-bottom: 0; }
+.doc-h {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(26,26,26,0.1);
+}
+.doc-content p {
+  font-size: 15px; line-height: 1.75; color: rgba(26,26,26,0.82);
+  margin-bottom: 14px;
+}
+.doc-content p:last-child { margin-bottom: 0; }
+.doc-content strong { color: var(--text); font-weight: 600; }
+
+.doc-steps { display: flex; flex-direction: column; gap: 22px; }
+.doc-step { display: flex; gap: 16px; }
+.doc-step-num {
+  font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700;
+  font-size: 22px; color: rgba(200,16,46,0.3);
+  flex-shrink: 0; line-height: 1.4; min-width: 28px;
+}
+.doc-step-body p { margin-bottom: 0; }
+.doc-step-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--text); margin-bottom: 6px; display: block;
+}
+
+.card-row {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px;
+}
+.card-chip {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.06em;
+  color: var(--text);
+  background: var(--white);
+  border: 1px solid rgba(26,26,26,0.12);
+  padding: 8px 16px;
+}
+
+.doc-callout {
+  background: var(--white);
+  border-left: 3px solid var(--red);
+  padding: 16px 20px;
+  margin-top: 16px;
+}
+.doc-callout p { margin-bottom: 0; font-size: 14px; }
+
+/* ─── FOOTER ─── */
+.page-footer {
+  background: var(--dark);
+  border-top: 1px solid rgba(244,240,237,0.06);
+  padding: 48px 40px 32px;
+  display: flex; flex-direction: column; align-items: center;
+}
+.footer-sig-block { display: flex; flex-direction: column; align-items: center; margin-bottom: 24px; }
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px; font-weight: 600;
+  letter-spacing: 0.28em; text-transform: uppercase;
+  color: rgba(244,240,237,0.55); margin-bottom: 6px;
+}
+.footer-signature { height: 34px; width: auto; opacity: 0.6; }
+.footer-social-row { display: flex; gap: 32px; margin-bottom: 24px; }
+.footer-social { color: rgba(244,240,237,0.55); transition: color 0.2s; display: flex; align-items: center; }
+.footer-social:hover { color: var(--red); }
+.footer-social svg { width: 20px; height: 20px; }
+.footer-bottom {
+  display: flex; align-items: center; gap: 10px;
+  flex-wrap: wrap; justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(244,240,237,0.6);
+}
+.footer-sep { opacity: 0.4; }
+.footer-link-bottom {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(244,240,237,0.6); text-decoration: none; transition: color 0.2s;
+}
+.footer-link-bottom:hover { color: var(--red); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 600px) {
+  nav { padding: 0 16px; }
+  :root { --nav-h: 72px; }
+  .nav-brand-text { font-size: 17px; letter-spacing: 0.12em; }
+  .nav-signature { height: 22px; }
+  .drawer-backdrop { display: none; }
+  .nav-drawer {
+    width: 100%; right: 0;
+    background: rgba(8,8,8,0.98);
+    padding: 0; align-items: center; justify-content: center; gap: 28px;
+    border-right: none;
+    transform: translateY(-100%);
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .nav-drawer.open { transform: translateY(0); }
+  .drawer-close { top: 24px; right: 24px; font-size: 22px; }
+  .drawer-link { font-size: 22px; color: rgba(244,240,237,0.85); text-align: center; text-transform: uppercase; letter-spacing: 0.12em; }
+  .drawer-link:hover, .drawer-link.active { color: var(--white); }
+  .drawer-socials { margin-top: 16px; gap: 28px; }
+  .drawer-socials svg { width: 22px; height: 22px; }
+  .page-hero { padding: calc(var(--nav-h) + 36px) 20px 28px; }
+  .hero-eyebrow { font-size: 12px; letter-spacing: 0.32em; margin-bottom: 14px; }
+  .hero-title { font-size: 30px; letter-spacing: 0.02em; margin-bottom: 8px; }
+  .hero-subtitle { font-size: 12px; letter-spacing: 0.26em; }
+  .hero-rule { margin: 18px auto 0; width: 32px; }
+  .doc-section { padding: 40px 20px 24px; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Početna",
+      "item": "https://skoro.hr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Politika privatnosti",
+      "item": "https://skoro.hr/politika-privatnosti.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- DRAWER BACKDROP -->
+<div class="drawer-backdrop" id="drawer-backdrop" onclick="closeDrawer()"></div>
+
+<!-- NAV DRAWER -->
+<div class="nav-drawer" id="nav-drawer">
+  <button class="drawer-close" onclick="closeDrawer()" aria-label="Zatvori izbornik">&#x2715;</button>
+  <a class="drawer-link" href="index.html">Naslovnica</a>
+  <a class="drawer-link" href="glazba.html">Glazba</a>
+  <a class="drawer-link" href="koncerti.html">Koncerti</a>
+  <a class="drawer-link" href="merch.html">Trgovina</a>
+  <a class="drawer-link" href="mailto:info@campus.hr">Kontakt</a>
+  <div class="drawer-socials">
+    <a href="https://www.facebook.com/share/1EmM8K2RmQ/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+    <a href="https://www.instagram.com/miroslav_skoro_official?igsh=MTlrdnY5Y3c5bG5qYQ==" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+    <a href="https://www.tiktok.com/@miroslav.skoro.official?_r=1&amp;_t=ZN-96ShRfe3tRe" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg></a>
+    <a href="https://youtube.com/playlist?list=PL5o2UcNXEa5mmt5ZpS36lLHGyyTYqUh13&amp;si=RjidFqHubqVrwfvp" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="rgba(8,8,8,0.8)"/></svg></a>
+    <a href="https://open.spotify.com/artist/5juA5GugEQ3LRByVz1G9oJ?si=rGlrHQDBQ3KgiNSYigfB1A" target="_blank" rel="noopener" aria-label="Spotify"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.622.622 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.622.622 0 1 1-.277-1.215c3.809-.87 7.077-.496 9.712 1.115a.623.623 0 0 1 .207.857zm1.224-2.722a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 0 1-.973-.519.781.781 0 0 1 .519-.972c3.632-1.102 8.147-.568 11.234 1.328a.78.78 0 0 1 .257 1.072zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.937.937 0 1 1-.543-1.793c3.532-1.072 9.404-.865 13.115 1.338a.937.937 0 0 1-.954 1.612z"/></svg></a>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-left">
+    <button class="hamburger" id="hamburger" onclick="openDrawer()" aria-label="Otvori izbornik" aria-expanded="false" aria-controls="nav-drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <a class="nav-brand" href="index.html">
+    <span class="nav-brand-text">MIROSLAV ŠKORO</span>
+    <img src="uploads/potpis tata.webp" alt="Miroslav Škoro" class="nav-signature" loading="eager" fetchpriority="high">
+  </a>
+  <div class="nav-right"></div>
+</nav>
+
+<!-- DARK HERO HEADER -->
+<div class="page-hero">
+  <span class="hero-eyebrow">Pravne informacije</span>
+  <h1 class="hero-title">Politika privatnosti</h1>
+  <p class="hero-subtitle">Zaštita osobnih podataka i kolačići</p>
+  <div class="hero-rule"></div>
+</div>
+
+<!-- DOC BODY -->
+<div class="doc-section">
+  <div class="doc-inner">
+    <div class="doc-toc" role="navigation" aria-label="Sadržaj stranice">
+      <span class="doc-toc-label">Sadržaj</span>
+      <a href="#voditelj">Voditelj obrade</a>
+      <a href="#vrste-podataka">Vrste podataka</a>
+      <a href="#svrha">Svrha i pravna osnova</a>
+      <a href="#zastita">Zaštita podataka</a>
+      <a href="#prava">Vaša prava</a>
+      <a href="#primatelji">Primatelji podataka</a>
+      <a href="#prituzba">Pravo na pritužbu</a>
+      <a href="#izmjene">Izmjene dokumenta</a>
+      <a href="#kolacici">Kolačići</a>
+    </div>
+
+    <div class="doc-content">
+
+      <section class="doc-block" id="voditelj">
+        <h2 class="doc-h">Voditelj obrade</h2>
+        <p>Voditelj obrade Vaših osobnih podataka je <strong>CAMPUS d.o.o.</strong>, sa sjedištem u Zagrebu. Za sva pitanja vezana uz obradu osobnih podataka možete nas kontaktirati na e-mail adresu <a href="mailto:info@campus.hr">info@campus.hr</a>.</p>
+      </section>
+
+      <section class="doc-block" id="vrste-podataka">
+        <h2 class="doc-h">Vrste podataka koje obrađujemo</h2>
+        <p>Ovisno o tome kako koristite našu web stranicu i trgovinu, možemo obrađivati sljedeće osobne podatke:</p>
+        <div class="card-row">
+          <span class="card-chip">Ime i prezime</span>
+          <span class="card-chip">Adresa dostave</span>
+          <span class="card-chip">E-mail adresa</span>
+          <span class="card-chip">Telefonski broj</span>
+          <span class="card-chip">Podaci o narudžbi</span>
+          <span class="card-chip">IP adresa i kolačići</span>
+        </div>
+        <p style="margin-top:16px;">Podatke o broju kreditne/debitne kartice ne prikupljamo niti pohranjujemo mi — njih obrađuje isključivo naš platni posrednik (ePay, Globaldizajn d.o.o.) putem zaštićenog SSL kanala.</p>
+      </section>
+
+      <section class="doc-block" id="svrha">
+        <h2 class="doc-h">Svrha obrade, pravna osnova i rok pohrane</h2>
+        <div class="doc-steps">
+          <div class="doc-step">
+            <span class="doc-step-num">—</span>
+            <div class="doc-step-body">
+              <span class="doc-step-title">Obrada narudžbe i dostava</span>
+              <p>U svrhu izvršenja kupoprodajnog ugovora (kupnja proizvoda putem web trgovine) prikupljamo vaše ime, adresu, e-mail i telefonski broj. Pravna osnova je <strong>izvršenje ugovora</strong>. Podatke čuvamo za vrijeme trajanja poslovnog odnosa i naknadno u skladu s računovodstvenim i poreznim propisima.</p>
+            </div>
+          </div>
+          <div class="doc-step">
+            <span class="doc-step-num">—</span>
+            <div class="doc-step-body">
+              <span class="doc-step-title">Računovodstvene i zakonske obveze</span>
+              <p>Radi ispunjavanja zakonskih obveza (npr. izdavanje računa, poreznih evidencija) čuvamo podatke o narudžbama u rokovima propisanim važećim računovodstvenim i poreznim zakonodavstvom Republike Hrvatske.</p>
+            </div>
+          </div>
+          <div class="doc-step">
+            <span class="doc-step-num">—</span>
+            <div class="doc-step-body">
+              <span class="doc-step-title">Kolačići i korištenje stranice</span>
+              <p>Temeljem našeg legitimnog interesa za poboljanje rada stranice, prikupljamo IP adresu i podatke o korištenju putem kolačića. Te podatke čuvamo najdulje 12 mjeseci.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-block" id="zastita">
+        <h2 class="doc-h">Kako štitimo Vaše podatke</h2>
+        <p>Pridržavamo se strogih sigurnosnih postupaka kako bismo umanjili rizik uništenja podataka, neovlaštenog otkrivanja ili pristupa Vašim podacima.</p>
+        <div class="card-row">
+          <span class="card-chip">SSL enkripcija</span>
+          <span class="card-chip">Ograničen pristup</span>
+          <span class="card-chip">Vatrozidi i antivirusna zaštita</span>
+          <span class="card-chip">Obveza povjerljivosti</span>
+        </div>
+        <p style="margin-top:16px;">Pristup osobnim podacima imaju isključivo ovlaštene osobe unutar CAMPUS d.o.o., a svi naši zaposlenici obvezani su na povjerljivost svih podataka s kojima dolaze u doticaj tijekom obavljanja posla.</p>
+      </section>
+
+      <section class="doc-block" id="prava">
+        <h2 class="doc-h">Vaša prava</h2>
+        <p>Kao ispitanik imate pravo na <strong>pristup</strong>, <strong>ispravak</strong>, <strong>brisanje</strong> i <strong>ograničenje obrade</strong> svojih osobnih podataka, pravo na <strong>prenosivost podataka</strong> te pravo da se na Vas ne odnosi automatizirana obrada koja uključuje izradu profila.</p>
+        <p>Ako se obrada temelji na privoli, imate pravo tu privolu u svakom trenutku povući, bez utjecaja na zakonitost obrade izvršene prije povlačenja. Ako se obrada temelji na našem legitimnom interesu, imate pravo uputiti prigovor na takvu obradu.</p>
+        <div class="doc-callout">
+          <p>Zahtjeve u vezi s ostvarivanjem svojih prava možete poslati na <a href="mailto:info@campus.hr">info@campus.hr</a>. Radi zaštite Vaših podataka možemo zatražiti dodatnu provjeru identiteta prije postupanja po zahtjevu. Na zahtjev odgovaramo u roku od mjesec dana, a taj se rok može produljiti za dodatna dva mjeseca ako je zahtjev složen.</p>
+        </div>
+      </section>
+
+      <section class="doc-block" id="primatelji">
+        <h2 class="doc-h">Primatelji podataka</h2>
+        <p>Vaše podatke dijelimo isključivo s pružateljima usluga nužnim za izvršenje narudžbe: platnim posrednikom (ePay, Globaldizajn d.o.o.) radi obrade plaćanja, te poštanskim i kurirskim službama radi dostave. Osobne podatke ne prenosimo u treće zemlje niti međunarodne organizacije izvan Europske unije.</p>
+      </section>
+
+      <section class="doc-block" id="prituzba">
+        <h2 class="doc-h">Pravo na pritužbu</h2>
+        <p>Ako smatrate da obradom Vaših osobnih podataka kršimo važeće propise o zaštiti osobnih podataka, imate pravo podnijeti pritužbu <strong>Agenciji za zaštitu osobnih podataka (AZOP)</strong>, Selska cesta 136, 10000 Zagreb, e-mail: <a href="mailto:azop@azop.hr">azop@azop.hr</a>, web: <a href="https://azop.hr" target="_blank" rel="noopener">azop.hr</a>.</p>
+      </section>
+
+      <section class="doc-block" id="izmjene">
+        <h2 class="doc-h">Izmjene ovog dokumenta</h2>
+        <p>Ovu politiku privatnosti možemo povremeno ažurirati kako bismo odrazili promjene u načinu obrade osobnih podataka. O svim važnijim izmjenama pravovremeno ćemo Vas obavijestiti putem ove stranice.</p>
+      </section>
+
+      <section class="doc-block" id="kolacici">
+        <h2 class="doc-h">Kolačići</h2>
+        <p>Kolačići su male tekstualne datoteke koje web stranica pohranjuje na vašem uređaju radi omogućavanja osnovnog rada stranice, pamćenja vaših postavki ili razumijevanja kako se stranica koristi.</p>
+
+        <div class="doc-steps">
+          <div class="doc-step">
+            <span class="doc-step-num">—</span>
+            <div class="doc-step-body">
+              <span class="doc-step-title">Koje kolačiće koristimo</span>
+              <p>Trenutno na skoro.hr koristimo isključivo <strong>tehnički nužne kolačiće</strong>, potrebne za osnovno funkcioniranje stranice (npr. pamćenje postavki izbornika). Za takve kolačiće, sukladno članku 43. stavku 4. Zakona o elektroničkim komunikacijama, nije potrebna vaša privola.</p>
+              <p>Ne koristimo kolačiće trećih strana u svrhu oglašavanja ili izrade profila. Ako u budućnosti uvedemo alate za analitiku posjeta ili marketinške kolačiće, prije njihove pohrane zatražit ćemo vašu izričitu i informiranu privolu putem jasne obavijesti (tzv. cookie banner), u skladu s Općom uredbom o zaštiti podataka i smjernicama Agencije za zaštitu osobnih podataka (AZOP).</p>
+            </div>
+          </div>
+          <div class="doc-step">
+            <span class="doc-step-num">—</span>
+            <div class="doc-step-body">
+              <span class="doc-step-title">Pravna osnova</span>
+              <p>Za kolačiće koji nisu strogo nužni za rad stranice, jedina zakonita pravna osnova je vaša <strong>privola</strong> (članak 4. stavak 1. točka 11. Opće uredbe o zaštiti podataka). Privolu možete dati zasebno za svaku svrhu i u svakom je trenutku možete povući, jednako jednostavno kao što ste je i dali, bez posljedica na korištenje stranice.</p>
+            </div>
+          </div>
+          <div class="doc-step">
+            <span class="doc-step-num">—</span>
+            <div class="doc-step-body">
+              <span class="doc-step-title">Upravljanje kolačićima</span>
+              <p>Kolačiće možete u svakom trenutku obrisati ili blokirati putem postavki svog internetskog preglednika. Imajte na umu da onemogućavanje pojedinih kolačića može utjecati na funkcionalnost stranice.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="doc-callout">
+          <p>Pitanja o kolačićima ili obradi osobnih podataka možete poslati na <a href="mailto:info@campus.hr">info@campus.hr</a>.</p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="page-footer">
+  <div class="footer-sig-block">
+    <p class="footer-brand">MIROSLAV ŠKORO</p>
+    <img src="uploads/potpis tata.webp" alt="Miroslav Škoro" class="footer-signature" loading="lazy" decoding="async">
+  </div>
+  <div class="footer-social-row">
+    <a class="footer-social" href="https://www.facebook.com/share/1EmM8K2RmQ/" target="_blank" rel="noopener" aria-label="Facebook">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+    </a>
+    <a class="footer-social" href="https://www.instagram.com/miroslav_skoro_official?igsh=MTlrdnY5Y3c5bG5qYQ==" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    </a>
+    <a class="footer-social" href="https://www.tiktok.com/@miroslav.skoro.official?_r=1&amp;_t=ZN-96ShRfe3tRe" target="_blank" rel="noopener" aria-label="TikTok">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+    </a>
+    <a class="footer-social" href="https://youtube.com/playlist?list=PL5o2UcNXEa5mmt5ZpS36lLHGyyTYqUh13&amp;si=RjidFqHubqVrwfvp" target="_blank" rel="noopener" aria-label="YouTube">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="rgba(8,8,8,0.8)"/></svg>
+    </a>
+    <a class="footer-social" href="https://open.spotify.com/artist/5juA5GugEQ3LRByVz1G9oJ?si=rGlrHQDBQ3KgiNSYigfB1A" target="_blank" rel="noopener" aria-label="Spotify">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.622.622 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.622.622 0 1 1-.277-1.215c3.809-.87 7.077-.496 9.712 1.115a.623.623 0 0 1 .207.857zm1.224-2.722a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 0 1-.973-.519.781.781 0 0 1 .519-.972c3.632-1.102 8.147-.568 11.234 1.328a.78.78 0 0 1 .257 1.072zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.937.937 0 1 1-.543-1.793c3.532-1.072 9.404-.865 13.115 1.338a.937.937 0 0 1-.954 1.612z"/></svg>
+    </a>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Miroslav Škoro</span>
+    <span class="footer-sep">|</span>
+    <a class="footer-link-bottom" href="politika-privatnosti.html">Politika privatnosti</a>
+    <span class="footer-sep">|</span>
+    <a class="footer-link-bottom" href="uvjeti-koristenja.html">Uvjeti korištenja</a>
+    <span class="footer-sep">|</span>
+    <a class="footer-link-bottom" href="mailto:nikolina@campus.hr">Booking</a>
+    <span class="footer-sep">|</span>
+    <a class="footer-link-bottom" href="mailto:info@campus.hr">Mediji</a>
+  </div>
+</footer>
+
+<script>
+function openDrawer() {
+  document.getElementById('nav-drawer').classList.add('open');
+  document.getElementById('drawer-backdrop').classList.add('open');
+  document.getElementById('hamburger').classList.add('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded', 'true');
+}
+function closeDrawer() {
+  document.getElementById('nav-drawer').classList.remove('open');
+  document.getElementById('drawer-backdrop').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded', 'false');
+}
+</script>
+
+<script>
+// ─── ACCESSIBILITY: keyboard support for clickable non-interactive elements ───
+document.querySelectorAll('[onclick]').forEach(el => {
+  const tag = el.tagName.toLowerCase();
+  if (tag === 'button' || tag === 'a' || tag === 'input') return;
+  if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+  if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
+  el.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      el.click();
+    }
+  });
+});
+</script>
+
+</body>
+</html>

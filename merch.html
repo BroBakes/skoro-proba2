@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Službena trgovina Miroslava Škore — majice, čarape, CD-i, posteri i drugi suveniri.">
+<link rel="canonical" href="https://skoro.hr/merch.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Miroslav Škoro">
+<meta property="og:url" content="https://skoro.hr/merch.html">
+<meta property="og:title" content="Trgovina — Miroslav Škoro">
+<meta property="og:description" content="Službena trgovina Miroslava Škore — majice, čarape, CD-i, posteri i drugi suveniri.">
+<meta property="og:image" content="https://skoro.hr/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trgovina — Miroslav Škoro">
+<meta name="twitter:description" content="Službena trgovina Miroslava Škore — majice, čarape, CD-i, posteri i drugi suveniri.">
+<meta name="twitter:image" content="https://skoro.hr/og-image.jpg">
+<title>Trgovina — Miroslav Škoro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Barlow+Condensed:wght@300;400;500;600;700&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --red: #C8102E;
+  --red-dim: #9a0c23;
+  --black: #080808;
+  --white: #f4f0ed;
+  --gray: #1a1a1a;
+  --nav-h: 84px;
+}
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  background: #f4f0ed;
+  color: var(--black);
+  font-family: 'Barlow', sans-serif;
+}
+
+/* ─── GRAIN ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* ─── NAVBAR ─── */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-h);
+  z-index: 1000;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 36px;
+  background: var(--black);
+  border-bottom: 1px solid rgba(244,240,237,0.07);
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  justify-content: flex-end;
+  gap: 20px;
+}
+
+.nav-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-decoration: none;
+  justify-self: center;
+}
+
+.nav-brand-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 1;
+}
+
+.nav-signature {
+  height: 28px;
+  width: auto;
+  display: block;
+  opacity: 0.88;
+}
+
+/* Hamburger */
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px;
+  background: none;
+  border: none;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: var(--white);
+  transition: transform 0.3s, opacity 0.3s;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* Slide-in drawer */
+.nav-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 300px;
+  background: var(--black);
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  padding: 120px 48px 48px;
+  gap: 36px;
+  transform: translateX(-100%);
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border-right: 1px solid rgba(244,240,237,0.06);
+}
+.nav-drawer.open { transform: translateX(0); }
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 1050;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.drawer-backdrop.open { opacity: 1; pointer-events: all; }
+
+.drawer-socials {
+  display: flex;
+  gap: 24px;
+  margin-top: 28px;
+}
+.drawer-socials a {
+  color: rgba(244,240,237,0.45);
+  transition: color 0.2s;
+  display: flex; align-items: center;
+}
+.drawer-socials a:hover { color: var(--red); }
+.drawer-socials svg { width: 20px; height: 20px; }
+
+.drawer-link {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: rgba(244,240,237,0.75);
+  text-decoration: none;
+  transition: color 0.25s;
+  letter-spacing: 0.03em;
+  position: relative;
+  display: inline-block;
+}
+.drawer-link::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 100%;
+  bottom: -4px;
+  height: 1px;
+  background: var(--red);
+  transition: right 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.drawer-link:hover, .drawer-link.active { color: var(--white); }
+.drawer-link:hover::after, .drawer-link.active::after { right: 0; }
+
+.drawer-close {
+  position: absolute;
+  top: 36px;
+  right: 28px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: rgba(244,240,237,0.5);
+  font-size: 22px;
+  line-height: 1;
+  transition: color 0.2s;
+}
+.drawer-close:hover { color: var(--white); }
+
+/* Search icon */
+.search-btn {
+  background: none;
+  border: none;
+  color: var(--white);
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  opacity: 1;
+  transition: opacity 0.2s;
+}
+.search-btn:hover { opacity: 0.75; }
+.search-btn svg { width: 22px; height: 22px; }
+
+/* Search overlay */
+.search-overlay {
+  position: fixed;
+  top: var(--nav-h, 84px);
+  left: 0; right: 0;
+  background: var(--black);
+  padding: 0 36px;
+  height: 0;
+  overflow: hidden;
+  transition: height 0.35s ease, padding 0.35s ease;
+  z-index: 990;
+  border-bottom: 1px solid rgba(244,240,237,0.07);
+}
+.search-overlay.open {
+  height: 80px;
+  padding: 20px 36px;
+}
+.search-overlay form {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+}
+.search-overlay svg { width: 18px; height: 18px; color: rgba(244,240,237,0.5); flex-shrink: 0; }
+.search-overlay input {
+  background: none;
+  border: none;
+  outline: none;
+  flex: 1;
+  color: var(--white);
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+}
+.search-overlay input::placeholder {
+  color: rgba(244,240,237,0.4);
+  font-style: italic;
+}
+.search-overlay-close {
+  background: none; border: none; cursor: pointer;
+  color: rgba(244,240,237,0.5);
+  font-size: 18px;
+  transition: color 0.2s;
+}
+.search-overlay-close:hover { color: var(--white); }
+@media (max-width: 768px) {
+  .search-overlay { padding: 0 16px; }
+  .search-overlay.open { padding: 14px 16px; height: 64px; }
+  .search-overlay input { font-size: 16px; }
+  .search-btn svg { width: 20px; height: 20px; }
+  .footer-brand { margin-bottom: 4px; }
+}
+
+/* Cart icon */
+.cart-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--white);
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  transition: opacity 0.2s;
+}
+.cart-btn:hover { opacity: 0.75; }
+.cart-btn svg { width: 26px; height: 26px; transition: fill 0.3s; }
+
+.cart-count {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  background: var(--red);
+  color: var(--white);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.25s, transform 0.25s;
+}
+.cart-count.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Cart fill animation: bag fills red as items added */
+.cart-btn svg .cart-fill {
+  fill: transparent;
+  transition: fill 0.4s;
+}
+.cart-btn.has-items svg .cart-fill {
+  fill: var(--red);
+}
+
+/* ─── HERO ─── */
+.page-hero {
+  padding-top: var(--nav-h);
+  background: var(--black);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 340px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.page-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(200,16,46,0.12) 0%, transparent 60%),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 60px,
+      rgba(255,255,255,0.008) 60px,
+      rgba(255,255,255,0.008) 61px
+    );
+}
+
+.page-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 48px 40px;
+}
+
+.hero-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 16px;
+  display: block;
+}
+
+.page-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 7vw, 88px);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.page-hero p {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(244,240,237,0.4);
+}
+
+/* ─── FILTER BAR ─── */
+.filter-bar {
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px 40px;
+  flex-wrap: wrap;
+  margin-top: var(--nav-h);
+}
+
+.filter-btn {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: none;
+  border: 1px solid rgba(8,8,8,0.18);
+  color: rgba(8,8,8,0.55);
+  padding: 8px 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--black);
+  border-color: var(--black);
+  color: var(--white);
+}
+.filter-btn.active-red {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--white);
+}
+
+/* ─── PRODUCT GRID ─── */
+.shop-section {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 20px 40px 80px;
+}
+
+.section-label {
+  display: none;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(8,8,8,0.35);
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(8,8,8,0.1);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+
+/* ─── PRODUCT CARD ─── */
+.product-card {
+  background: #fff;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 44px rgba(8,8,8,0.16);
+}
+
+.product-img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  position: relative;
+  background: #ece8e4;
+}
+
+.product-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.product-card:hover .product-img img {
+  transform: scale(1.06);
+}
+
+/* Swap between model shot and flat-lay on hover */
+.product-img-swap { position: relative; }
+.product-img-swap img {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+}
+.product-img-swap .img-primary { position: relative; opacity: 1; transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.product-img-swap .img-secondary { opacity: 0; transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.product-card:hover .product-img-swap .img-primary { opacity: 0; }
+.product-card:hover .product-img-swap .img-secondary { opacity: 1; }
+
+/* Multi-image gallery (3+ shots) with dot controls */
+.product-gallery { position: relative; }
+.product-gallery .gallery-img {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.product-gallery .gallery-img.active { opacity: 1; position: relative; }
+.gallery-dots {
+  position: absolute;
+  bottom: 6px;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.product-card:hover .gallery-dots,
+.product-card:focus-within .gallery-dots { opacity: 1; }
+.gallery-dot {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.gallery-dot::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.85);
+  background: rgba(8,8,8,0.35);
+  transition: background 0.2s, transform 0.2s;
+}
+.gallery-dot.active::after { background: #fff; transform: scale(1.15); }
+.gallery-dot:focus-visible::after { outline: 2px solid var(--red); outline-offset: 2px; }
+
+/* Always show dots on touch devices — no hover to reveal them */
+@media (hover: none) and (pointer: coarse) {
+  .gallery-dots { opacity: 1; }
+}
+
+/* placeholder when no real img */
+.product-img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8e4df;
+}
+
+.product-img-placeholder svg {
+  width: 56px;
+  height: 56px;
+  opacity: 0.2;
+}
+
+.product-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: var(--red);
+  color: var(--white);
+  padding: 4px 8px;
+}
+
+.product-info {
+  padding: 18px 20px 20px;
+  border-top: 1px solid rgba(8,8,8,0.06);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.product-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--black);
+  margin-bottom: 4px;
+  text-wrap: pretty;
+}
+
+.product-variant {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: rgba(8,8,8,0.4);
+  margin-bottom: 14px;
+}
+
+.product-footer {
+  display: flex;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 14px;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.product-price {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 17px;
+  white-space: nowrap;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--black);
+}
+
+.btn-cart {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--black);
+  border: none;
+  padding: 9px 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+.btn-cart::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.btn-cart:hover::before { transform: scaleX(1); }
+.btn-cart span { position: relative; z-index: 1; }
+
+/* ─── CART PANEL ─── */
+.cart-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 360px;
+  background: var(--black);
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border-left: 1px solid rgba(244,240,237,0.07);
+}
+.cart-panel.open { transform: translateX(0); }
+
+.cart-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 1050;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.cart-backdrop.open { opacity: 1; pointer-events: all; }
+
+.cart-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 28px 20px;
+  border-bottom: 1px solid rgba(244,240,237,0.08);
+}
+.cart-panel-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: 0.04em;
+}
+.cart-panel-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: rgba(244,240,237,0.45);
+  font-size: 20px;
+  line-height: 1;
+  transition: color 0.2s;
+}
+.cart-panel-close:hover { color: var(--white); }
+
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cart-empty {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: rgba(244,240,237,0.3);
+  text-align: center;
+  margin-top: 40px;
+  text-transform: uppercase;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(244,240,237,0.07);
+}
+.cart-item-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  flex: 1;
+}
+.cart-item-qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cart-item-qty button {
+  background: rgba(244,240,237,0.1);
+  border: none;
+  color: var(--white);
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.cart-item-qty button:hover { background: var(--red); }
+.cart-item-qty span {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  color: var(--white);
+  min-width: 16px;
+  text-align: center;
+}
+.cart-item-price {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(244,240,237,0.7);
+  white-space: nowrap;
+}
+
+.cart-panel-footer {
+  padding: 20px 28px 32px;
+  border-top: 1px solid rgba(244,240,237,0.08);
+}
+.cart-total {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(244,240,237,0.6);
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+}
+.cart-total span {
+  color: var(--white);
+  font-size: 18px;
+}
+.btn-checkout {
+  width: 100%;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--red);
+  border: none;
+  padding: 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-checkout::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.1);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.btn-checkout:hover::before { transform: scaleX(1); }
+.btn-checkout span { position: relative; z-index: 1; }
+
+/* ─── SIZE MODAL ─── */
+.size-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  z-index: 1200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.size-modal-backdrop.open {
+  opacity: 1;
+  pointer-events: all;
+}
+.size-modal {
+  background: var(--black);
+  color: var(--white);
+  width: 100%;
+  max-width: 420px;
+  padding: 36px 36px 32px;
+  position: relative;
+  border: 1px solid rgba(244,240,237,0.08);
+  transform: translateY(20px);
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.size-modal-backdrop.open .size-modal { transform: translateY(0); }
+
+.size-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: rgba(244,240,237,0.5);
+  font-size: 20px;
+  line-height: 1;
+  transition: color 0.2s;
+}
+.size-modal-close:hover { color: var(--white); }
+
+.size-modal-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 10px;
+  display: block;
+}
+.size-modal-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  margin-bottom: 4px;
+  text-wrap: pretty;
+}
+.size-modal-sub {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(244,240,237,0.45);
+  margin-bottom: 26px;
+}
+.size-modal-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(244,240,237,0.55);
+  margin-bottom: 12px;
+  display: block;
+}
+.size-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+.size-option {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  background: none;
+  color: var(--white);
+  border: 1px solid rgba(244,240,237,0.2);
+  min-width: 52px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.size-option:hover {
+  border-color: var(--white);
+}
+.size-option.selected {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--white);
+}
+.size-modal-confirm {
+  width: 100%;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--red);
+  border: none;
+  padding: 15px;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.size-modal-confirm:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  background: rgba(244,240,237,0.12);
+}
+.size-modal-confirm:not(:disabled):hover {
+  background: var(--red-dim);
+}
+
+/* ─── SOLD OUT / PREORDER ─── */
+.product-badge.badge-soldout {
+  background: rgba(8,8,8,0.85);
+  color: var(--white);
+}
+.btn-preorder {
+  width: 100%;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--black);
+  border: 1px solid var(--black);
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.btn-preorder:hover {
+  background: var(--white);
+  color: var(--black);
+}
+.preorder-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.preorder-modal-input {
+  font-family: 'Barlow', sans-serif;
+  font-size: 14px;
+  color: var(--white);
+  background: rgba(244,240,237,0.06);
+  border: 1px solid rgba(244,240,237,0.2);
+  padding: 13px 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.preorder-modal-input:focus { border-color: var(--white); }
+.preorder-modal-input::placeholder { color: rgba(244,240,237,0.35); }
+.preorder-modal-success {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  color: rgba(244,240,237,0.85);
+  text-align: center;
+  padding: 10px 0 4px;
+  display: none;
+}
+.preorder-modal-backdrop.success .preorder-modal-form,
+.preorder-modal-backdrop.success .size-modal-sub { display: none; }
+.preorder-modal-backdrop.success .preorder-modal-success { display: block; }
+
+@media (max-width: 480px) {
+  .size-modal { padding: 30px 24px 26px; }
+  .size-modal-title { font-size: 18px; }
+}
+
+/* ─── TOAST ─── */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 5000;
+  pointer-events: none;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ─── FOOTER ─── */
+.page-footer {
+  background: var(--black);
+  padding: 48px 40px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.footer-sig-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(244,240,237,0.35);
+  margin-bottom: 6px;
+}
+
+.footer-signature {
+  height: 34px;
+  width: auto;
+  opacity: 0.55;
+}
+
+.footer-social-row {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 24px;
+}
+
+.footer-social {
+  color: rgba(244,240,237,0.4);
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+}
+.footer-social:hover { color: var(--red); }
+.footer-social svg { width: 20px; height: 20px; }
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(244,240,237,0.6);
+}
+
+.footer-sep { opacity: 0.4; }
+
+.footer-link-bottom {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(244,240,237,0.6);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-link-bottom:hover { color: var(--red); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 768px) {
+  nav {
+    padding: 0 16px;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+  }
+  :root { --nav-h: 60px; }
+  .nav-signature { height: 18px; }
+  .nav-left { grid-column: 1; justify-self: start; }
+  .nav-brand {
+    grid-column: 2;
+    justify-self: center;
+    align-items: center;
+  }
+  .nav-brand-text { font-size: 12px; letter-spacing: 0.1em; }
+  .nav-signature { height: 22px; }
+  .nav-right { grid-column: 3; justify-self: end; gap: 14px; }
+  .nav-group { display: none; }
+  .hamburger { display: flex; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .shop-section { padding: 28px 20px 60px; background: #f4f0ed; }
+  .filter-bar { padding: 14px 20px; }
+
+  /* Mobile menu: fullscreen overlay like index.html */
+  .drawer-backdrop { display: none; }
+  .nav-drawer {
+    width: 100%;
+    right: 0;
+    background: rgba(8,8,8,0.98);
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    border-right: none;
+    transform: translateY(-100%);
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .nav-drawer.open { transform: translateY(0); }
+  .drawer-close { top: 24px; right: 24px; font-size: 22px; }
+  .drawer-link {
+    font-size: 22px;
+    color: rgba(244,240,237,0.85);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+  .drawer-link:hover, .drawer-link.active { color: var(--white); }
+  .drawer-socials { margin-top: 16px; gap: 28px; }
+  .drawer-socials svg { width: 22px; height: 22px; }
+}
+@media (max-width: 480px) {
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .product-info { padding: 12px 12px 14px; }
+  .product-name { font-size: 13px; }
+  .product-variant { font-size: 10px; }
+  .product-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .product-price { font-size: 16px; text-align: left; }
+  .btn-cart {
+    width: 100%;
+    justify-content: center;
+    padding: 9px 12px;
+    font-size: 9.5px;
+  }
+  .filter-bar {
+    padding: 6px 12px 4px;
+    gap: 0;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    position: sticky;
+    top: var(--nav-h);
+    z-index: 50;
+    background: var(--red);
+    border-bottom: none;
+    box-shadow: 0 2px 10px rgba(200,16,46,0.18);
+    margin-top: 0;
+  }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-btn {
+    border: none;
+    background: none;
+    padding: 10px 14px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.65);
+    position: relative;
+    flex-shrink: 0;
+    border-radius: 0;
+  }
+  .filter-btn.active-red {
+    background: none;
+    color: var(--white);
+    border: none;
+  }
+  .filter-btn.active-red::after {
+    content: '';
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 4px;
+    height: 1.5px;
+    background: var(--white);
+  }
+  .shop-section {
+    padding: 60px 12px 48px !important;
+    background: #f4f0ed !important;
+  }
+  .section-label { display: none; }
+  .product-grid { gap: 1px; }
+}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.reveal.revealed { opacity: 1; transform: translateY(0); }
+</style>
+<template id="__bundler_thumbnail" data-bg-color="#080808">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#080808"/>
+    <text x="600" y="360" font-family="Georgia, serif" font-size="72" fill="#f4f0ed" text-anchor="middle" letter-spacing="4">MIROSLAV ŠKORO</text>
+    <text x="600" y="440" font-family="Georgia, serif" font-size="34" fill="#C8102E" text-anchor="middle" letter-spacing="10">TRGOVINA</text>
+  </svg>
+</template>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Početna", "item": "https://skoro.hr/" },
+    { "@type": "ListItem", "position": 2, "name": "Trgovina", "item": "https://skoro.hr/merch.html" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- DRAWER BACKDROP -->
+<div class="drawer-backdrop" id="drawer-backdrop" onclick="closeDrawer()"></div>
+
+<!-- NAV DRAWER -->
+<div class="nav-drawer" id="nav-drawer">
+  <button class="drawer-close" onclick="closeDrawer()">&#x2715;</button>
+  <a class="drawer-link" href="index.html">Naslovnica</a>
+  <a class="drawer-link" href="glazba.html">Glazba</a>
+  <a class="drawer-link" href="koncerti.html">Koncerti</a>
+  <a class="drawer-link active" href="merch.html">Trgovina</a>
+  <a class="drawer-link" href="mailto:info@campus.hr">Kontakt</a>
+  <div class="drawer-socials">
+    <a href="https://www.facebook.com/share/1EmM8K2RmQ/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+    <a href="https://www.instagram.com/miroslav_skoro_official?igsh=MTlrdnY5Y3c5bG5qYQ==" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+    <a href="https://www.tiktok.com/@miroslav.skoro.official?_r=1&amp;_t=ZN-96ShRfe3tRe" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg></a>
+    <a href="https://youtube.com/playlist?list=PL5o2UcNXEa5mmt5ZpS36lLHGyyTYqUh13&amp;si=RjidFqHubqVrwfvp" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="rgba(8,8,8,0.8)"/></svg></a>
+    <a href="https://open.spotify.com/artist/5juA5GugEQ3LRByVz1G9oJ?si=rGlrHQDBQ3KgiNSYigfB1A" target="_blank" rel="noopener" aria-label="Spotify"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.622.622 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.622.622 0 1 1-.277-1.215c3.809-.87 7.077-.496 9.712 1.115a.623.623 0 0 1 .207.857zm1.224-2.722a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 0 1-.973-.519.781.781 0 0 1 .519-.972c3.632-1.102 8.147-.568 11.234 1.328a.78.78 0 0 1 .257 1.072zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.937.937 0 1 1-.543-1.793c3.532-1.072 9.404-.865 13.115 1.338a.937.937 0 0 1-.954 1.612z"/></svg></a>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-left">
+    <button class="hamburger" id="hamburger" onclick="openDrawer()" aria-label="Otvori izbornik" aria-expanded="false" aria-controls="nav-drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <a class="nav-brand" href="index.html">
+    <span class="nav-brand-text">MIROSLAV ŠKORO</span>
+    <img src="uploads/potpis tata.webp" alt="Miroslav Škoro" class="nav-signature" loading="eager" fetchpriority="high">
+  </a>
+
+  <div class="nav-right">
+    <button class="search-btn" id="search-btn" onclick="toggleSearch()" aria-label="Pretraži">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <button class="cart-btn" id="cart-btn" onclick="toggleCart()" aria-label="Košarica">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="cart-fill" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M16 10a4 4 0 01-8 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="search-overlay">
+  <form onsubmit="event.preventDefault(); searchProducts();">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <input type="text" id="search-input" placeholder="Pretraži proizvode…" oninput="searchProducts()">
+    <button type="button" class="search-overlay-close" onclick="toggleSearch()" aria-label="Zatvori">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+  </form>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <button class="filter-btn active-red" onclick="filterProducts('sve', this)">Sve</button>
+  <button class="filter-btn" onclick="filterProducts('majice', this)">Majice</button>
+  <button class="filter-btn" onclick="filterProducts('posteri', this)">Posteri</button>
+  <button class="filter-btn" onclick="filterProducts('ostalo', this)">Ostalo</button>
+</div>
+
+<!-- PRODUCTS -->
+<div class="shop-section">
+  <h1 class="section-label">Svi proizvodi</h1>
+
+  <div class="product-grid reveal" id="product-grid">
+
+    <!-- T-SHIRTS -->
+    <div class="product-card" data-cat="majice">
+      <div class="product-img product-img-swap">
+        <img class="img-primary" src="uploads/bodi-stari-moj-front.webp" alt="Neka sam isti k'o stari moj — bodi za bebe" loading="lazy" decoding="async">
+        <img class="img-secondary" src="uploads/bodi-stari-moj-back.webp" alt="Neka sam isti k'o stari moj — bodi za bebe, stražnja strana" loading="lazy" decoding="async">
+        <span class="product-badge badge-soldout">Rasprodano</span>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Neka sam isti k'o stari moj — Bodi za bebe</p>
+        <p class="product-variant">Prirodna bijela · 0–3 / 3–6 / 6–12 / 12–18 mj.</p>
+        <div class="product-footer">
+          <span class="product-price">22 €</span>
+          <button class="btn-cart btn-preorder" onclick="openPreorder('Neka sam isti k\'o stari moj — Bodi za bebe')"><span>Predbilježi se</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="majice">
+      <div class="product-img product-gallery">
+        <img class="gallery-img active" src="uploads/otvor-zeno-kapiju-model.webp" alt="Otvor' Ženo Kapiju majica na modelu" loading="lazy" decoding="async">
+        <img class="gallery-img" src="uploads/otvor-zeno-kapiju-flatlay.webp" alt="Otvor' Ženo Kapiju majica, prednja strana" loading="lazy" decoding="async">
+        <img class="gallery-img" src="uploads/otvor-zeno-kapiju-back.webp" alt="Otvor' Ženo Kapiju majica, stražnja strana" loading="lazy" decoding="async">
+        <span class="product-badge badge-soldout">Rasprodano</span>
+        <div class="gallery-dots">
+          <button type="button" class="gallery-dot active" aria-label="Prikaz 1 od 3" onclick="event.stopPropagation(); showGalleryImage(this)"></button>
+          <button type="button" class="gallery-dot" aria-label="Prikaz 2 od 3" onclick="event.stopPropagation(); showGalleryImage(this)"></button>
+          <button type="button" class="gallery-dot" aria-label="Prikaz 3 od 3" onclick="event.stopPropagation(); showGalleryImage(this)"></button>
+        </div>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Otvor' ženo kapiju — Majica</p>
+        <p class="product-variant">Unisex · Maslinasto smeđa · S / M / L / XL / XXL</p>
+        <div class="product-footer">
+          <span class="product-price">32 €</span>
+          <button class="btn-cart btn-preorder" onclick="openPreorder('Otvor\' ženo kapiju — Majica')"><span>Predbilježi se</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="majice">
+      <div class="product-img product-gallery">
+        <img class="gallery-img active" src="uploads/sude-mi-front.webp" alt="Sude mi majica na modelu" loading="lazy" decoding="async">
+        <img class="gallery-img" src="uploads/sude-mi-flatlay.webp" alt="Sude mi majica, prednja strana" loading="lazy" decoding="async">
+        <img class="gallery-img" src="uploads/sude-mi-back-only.webp" alt="Sude mi majica, stražnja strana" loading="lazy" decoding="async">
+        <span class="product-badge badge-soldout">Rasprodano</span>
+        <div class="gallery-dots">
+          <button type="button" class="gallery-dot active" aria-label="Prikaz 1 od 3" onclick="event.stopPropagation(); showGalleryImage(this)"></button>
+          <button type="button" class="gallery-dot" aria-label="Prikaz 2 od 3" onclick="event.stopPropagation(); showGalleryImage(this)"></button>
+          <button type="button" class="gallery-dot" aria-label="Prikaz 3 od 3" onclick="event.stopPropagation(); showGalleryImage(this)"></button>
+        </div>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Sude mi — Majica</p>
+        <p class="product-variant">Unisex · Crna · S / M / L / XL / XXL</p>
+        <div class="product-footer">
+          <span class="product-price">29 €</span>
+          <button class="btn-cart btn-preorder" onclick="openPreorder('Sude mi — Majica')"><span>Predbilježi se</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="ostalo">
+      <div class="product-img product-gallery">
+        <img class="gallery-img active" src="uploads/daj-jos-jednu-salica.webp" alt="Daj još jednu — Šalica, bijela" loading="lazy" decoding="async">
+        <img class="gallery-img" src="uploads/daj-jos-jednu-salica-crna.webp" alt="Daj još jednu — Šalica, crna" loading="lazy" decoding="async">
+        <span class="product-badge badge-soldout">Rasprodano</span>
+        <div class="gallery-dots">
+          <button type="button" class="gallery-dot active" aria-label="Prikaz 1 od 2" onclick="event.stopPropagation(); showGalleryImage(this)"></button>
+          <button type="button" class="gallery-dot" aria-label="Prikaz 2 od 2" onclick="event.stopPropagation(); showGalleryImage(this)"></button>
+        </div>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Daj još jednu — Šalica</p>
+        <p class="product-variant">Keramika · 330ml · Bijela / Crna</p>
+        <div class="product-footer">
+          <span class="product-price">18 €</span>
+          <button class="btn-cart btn-preorder" onclick="openPreorder('Daj još jednu — Šalica')"><span>Predbilježi se</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CDs -->
+
+
+    <!-- POSTERI -->
+    <div class="product-card" data-cat="posteri">
+      <div class="product-img">
+        <img src="uploads/Skoro_koncert-a.webp" alt="Potpisani poster" style="object-position: center 5%;" loading="lazy" decoding="async">
+        <span class="product-badge badge-soldout">Rasprodano</span>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Potpisani poster — Koncerti 2026</p>
+        <p class="product-variant">A2 · Numeriran · S potpisom</p>
+        <div class="product-footer">
+          <span class="product-price">45 €</span>
+          <button class="btn-cart btn-preorder" onclick="openPreorder('Potpisani poster 2026')"><span>Predbilježi se</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- OSTALO -->
+    <div class="product-card" data-cat="ostalo">
+      <div class="product-img product-img-swap">
+        <img class="img-primary" src="uploads/juliska-model2.webp" alt="Juliška čizmice/čarape" loading="lazy" decoding="async">
+        <img class="img-secondary" src="uploads/juliska-flatlay.webp" alt="Juliška čizmice/čarape na drvenoj podlozi" loading="lazy" decoding="async">
+        <span class="product-badge badge-soldout">Rasprodano</span>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Juliška — čizmice/čarape</p>
+        <p class="product-variant">Pamuk · Vez čizmica · One size</p>
+        <div class="product-footer">
+          <span class="product-price">16 €</span>
+          <button class="btn-cart btn-preorder" onclick="openPreorder('Juliška — čizmice/čarape')"><span>Predbilježi se</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="ostalo">
+      <div class="product-img product-gallery">
+        <img class="gallery-img active" src="uploads/sumi-sumi-javore-1.webp" alt="Šumi šumi javore — miris za auto" loading="lazy" decoding="async">
+        <img class="gallery-img" src="uploads/sumi-sumi-javore-2.webp" alt="Šumi šumi javore — miris za auto, stražnja strana" loading="lazy" decoding="async">
+        <span class="product-badge badge-soldout">Rasprodano</span>
+        <div class="gallery-dots">
+          <button type="button" class="gallery-dot active" aria-label="Prikaz 1 od 2" onclick="event.stopPropagation(); showGalleryImage(this)"></button>
+          <button type="button" class="gallery-dot" aria-label="Prikaz 2 od 2" onclick="event.stopPropagation(); showGalleryImage(this)"></button>
+        </div>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Šumi šumi javore — Miris za auto</p>
+        <p class="product-variant">Drveni miris · Javorov list</p>
+        <div class="product-footer">
+          <span class="product-price">9 €</span>
+          <button class="btn-cart btn-preorder" onclick="openPreorder('Šumi šumi javore — Miris za auto')"><span>Predbilježi se</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="ostalo">
+      <div class="product-img product-gallery">
+        <img class="gallery-img active" src="uploads/ne-dirajte-mi-ravnicu-privjesak.png" alt="Ne dirajte mi ravnicu — privjesak za ključeve, tamburica" loading="lazy" decoding="async">
+        <img class="gallery-img" src="uploads/ne-dirajte-mi-ravnicu-privjesak-2.png" alt="Ne dirajte mi ravnicu — privjesak za ključeve, gravura" loading="lazy" decoding="async">
+        <span class="product-badge badge-soldout">Rasprodano</span>
+        <div class="gallery-dots">
+          <button type="button" class="gallery-dot active" aria-label="Prikaz 1 od 2" onclick="event.stopPropagation(); showGalleryImage(this)"></button>
+          <button type="button" class="gallery-dot" aria-label="Prikaz 2 od 2" onclick="event.stopPropagation(); showGalleryImage(this)"></button>
+        </div>
+      </div>
+      <div class="product-info">
+        <p class="product-name">Ne dirajte mi ravnicu — Privjesak za ključeve</p>
+        <p class="product-variant">Drvo · Tamburica</p>
+        <div class="product-footer">
+          <span class="product-price">14 €</span>
+          <button class="btn-cart btn-preorder" onclick="openPreorder('Ne dirajte mi ravnicu — Privjesak za ključeve')"><span>Predbilježi se</span></button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="page-footer">
+  <div class="footer-sig-block">
+    <p class="footer-brand">MIROSLAV ŠKORO</p>
+    <img src="uploads/potpis tata.webp" alt="Miroslav Škoro" class="footer-signature" loading="lazy" decoding="async">
+  </div>
+  <div class="footer-social-row">
+    <a class="footer-social" href="https://www.facebook.com/share/1EmM8K2RmQ/" target="_blank" rel="noopener" aria-label="Facebook">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+    </a>
+    <a class="footer-social" href="https://www.instagram.com/miroslav_skoro_official?igsh=MTlrdnY5Y3c5bG5qYQ==" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    </a>
+    <a class="footer-social" href="https://www.tiktok.com/@miroslav.skoro.official?_r=1&amp;_t=ZN-96ShRfe3tRe" target="_blank" rel="noopener" aria-label="TikTok">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+    </a>
+  <a class="footer-social" href="https://youtube.com/playlist?list=PL5o2UcNXEa5mmt5ZpS36lLHGyyTYqUh13&amp;si=RjidFqHubqVrwfvp" target="_blank" rel="noopener" aria-label="YouTube">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="rgba(8,8,8,0.8)"/></svg>
+    </a>
+    <a class="footer-social" href="https://open.spotify.com/artist/5juA5GugEQ3LRByVz1G9oJ?si=rGlrHQDBQ3KgiNSYigfB1A" target="_blank" rel="noopener" aria-label="Spotify">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.622.622 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.622.622 0 1 1-.277-1.215c3.809-.87 7.077-.496 9.712 1.115a.623.623 0 0 1 .207.857zm1.224-2.722a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 0 1-.973-.519.781.781 0 0 1 .519-.972c3.632-1.102 8.147-.568 11.234 1.328a.78.78 0 0 1 .257 1.072zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.937.937 0 1 1-.543-1.793c3.532-1.072 9.404-.865 13.115 1.338a.937.937 0 0 1-.954 1.612z"/></svg>
+    </a>
+    </div>
+  <div class="footer-bottom">
+    <span>© 2026 Miroslav Škoro</span>
+    <span class="footer-sep">|</span>
+    <a class="footer-link-bottom" href="politika-privatnosti.html">Politika privatnosti</a>
+    <span class="footer-sep">|</span>
+    <a class="footer-link-bottom" href="uvjeti-koristenja.html">Uvjeti korištenja</a>
+    <span class="footer-sep">|</span>
+    <a class="footer-link-bottom" href="mailto:nikolina@campus.hr">Booking</a>
+    <span class="footer-sep">|</span>
+    <a class="footer-link-bottom" href="mailto:info@campus.hr">Mediji</a>
+  </div>
+</footer>
+
+<!-- CART PANEL -->
+<div class="cart-panel" id="cart-panel">
+  <div class="cart-panel-header">
+    <span class="cart-panel-title">Košarica</span>
+    <button class="cart-panel-close" onclick="toggleCart()">&#x2715;</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <p class="cart-empty">Vaša košarica je prazna.</p>
+  </div>
+  <div class="cart-panel-footer" id="cart-footer" style="display:none">
+    <div class="cart-total">Ukupno: <span id="cart-total-val">0 €</span></div>
+    <button class="btn-checkout"><span>Naruči</span></button>
+  </div>
+</div>
+<div class="cart-backdrop" id="cart-backdrop" onclick="toggleCart()"></div>
+
+<!-- SIZE PICKER MODAL -->
+<div class="size-modal-backdrop" id="size-modal-backdrop" onclick="if(event.target===this)closeSizePicker()">
+  <div class="size-modal" role="dialog" aria-modal="true" aria-labelledby="size-modal-title">
+    <button class="size-modal-close" onclick="closeSizePicker()" aria-label="Zatvori">&#x2715;</button>
+    <span class="size-modal-eyebrow" id="size-modal-eyebrow">Izaberi veličinu</span>
+    <p class="size-modal-title" id="size-modal-title">Proizvod</p>
+    <p class="size-modal-sub" id="size-modal-sub">—</p>
+    <span class="size-modal-label" id="size-modal-label">Veličina</span>
+    <div class="size-options" id="size-options"></div>
+    <button class="size-modal-confirm" id="size-modal-confirm" onclick="confirmSize()" disabled>Dodaj u košaricu</button>
+  </div>
+</div>
+
+<!-- PREORDER MODAL -->
+<div class="size-modal-backdrop preorder-modal-backdrop" id="preorder-modal-backdrop" onclick="if(event.target===this)closePreorder()">
+  <div class="size-modal" role="dialog" aria-modal="true" aria-labelledby="preorder-modal-title">
+    <button class="size-modal-close" onclick="closePreorder()" aria-label="Zatvori">&#x2715;</button>
+    <span class="size-modal-eyebrow">Rasprodano — predbilježba</span>
+    <p class="size-modal-title" id="preorder-modal-title">Proizvod</p>
+    <p class="size-modal-sub">Ostavite e-mail i javit ćemo vam se čim proizvod bude ponovno dostupan.</p>
+    <form class="preorder-modal-form" onsubmit="event.preventDefault(); confirmPreorder();">
+      <input type="email" class="preorder-modal-input" id="preorder-email" placeholder="vas@email.com" required>
+      <button type="submit" class="size-modal-confirm">Predbilježi se</button>
+    </form>
+    <p class="preorder-modal-success">Hvala! Javit ćemo vam se čim proizvod bude dostupan.</p>
+  </div>
+</div>
+
+<script>
+// ─── DRAWER ───
+function openDrawer() {
+  document.getElementById('nav-drawer').classList.add('open');
+  document.getElementById('drawer-backdrop').classList.add('open');
+  document.getElementById('hamburger').classList.add('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded', 'true');
+}
+function closeDrawer() {
+  document.getElementById('nav-drawer').classList.remove('open');
+  document.getElementById('drawer-backdrop').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded', 'false');
+}
+
+// ─── PRODUCT GALLERY (dot controls) ───
+function showGalleryImage(dotBtn) {
+  const dotsWrap = dotBtn.parentElement;
+  const gallery = dotBtn.closest('.product-gallery');
+  const dots = [...dotsWrap.children];
+  const idx = dots.indexOf(dotBtn);
+  dots.forEach(d => d.classList.remove('active'));
+  dotBtn.classList.add('active');
+  const imgs = gallery.querySelectorAll('.gallery-img');
+  imgs.forEach((img, i) => img.classList.toggle('active', i === idx));
+}
+
+// ─── PRODUCT GALLERY (swipe support for touch) ───
+document.querySelectorAll('.product-gallery').forEach(gallery => {
+  let startX = 0;
+  gallery.addEventListener('touchstart', e => {
+    startX = e.touches[0].clientX;
+  }, { passive: true });
+  gallery.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) < 30) return;
+    const dots = [...gallery.querySelectorAll('.gallery-dot')];
+    const activeIdx = dots.findIndex(d => d.classList.contains('active'));
+    const nextIdx = Math.max(0, Math.min(dots.length - 1, activeIdx + (dx < 0 ? 1 : -1)));
+    if (nextIdx !== activeIdx) showGalleryImage(dots[nextIdx]);
+  }, { passive: true });
+});
+
+// ─── FILTER ───
+function filterProducts(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active-red'));
+  btn.classList.add('active-red');
+  document.querySelectorAll('.product-card').forEach(card => {
+    card.style.display = (cat === 'sve' || card.dataset.cat === cat) ? '' : 'none';
+  });
+}
+
+// ─── Product structured data (JSON-LD) ───
+(function buildProductSchema() {
+  const products = [...document.querySelectorAll('.product-card')].map(card => {
+    const name = card.querySelector('.product-name')?.textContent.trim();
+    const img = card.querySelector('img');
+    const priceText = card.querySelector('.product-price')?.textContent || '';
+    const price = parseFloat(priceText.replace(/[^\d.,]/g, '').replace(',', '.'));
+    const soldOut = !!card.querySelector('.badge-soldout');
+    if (!name) return null;
+    return {
+      "@type": "Product",
+      "name": name,
+      "image": img ? new URL(img.getAttribute('src'), 'https://skoro.hr/').href : undefined,
+      "description": card.querySelector('.product-variant')?.textContent.trim(),
+      "offers": {
+        "@type": "Offer",
+        "url": "https://skoro.hr/merch.html",
+        "priceCurrency": "EUR",
+        "price": isNaN(price) ? undefined : price,
+        "availability": soldOut ? "https://schema.org/SoldOut" : "https://schema.org/InStock"
+      }
+    };
+  }).filter(Boolean);
+
+  const ld = document.createElement('script');
+  ld.type = 'application/ld+json';
+  ld.textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": products
+  });
+  document.head.appendChild(ld);
+})();
+
+// ─── SIZE PICKER ───
+let sizeState = { name: null, size: null };
+let sizeModalLastFocus = null;
+
+function openSizePicker(name, subtitle, sizesCsv, optionLabel) {
+  sizeState = { name, size: null };
+  sizeModalLastFocus = document.activeElement;
+  document.getElementById('size-modal-title').textContent = name;
+  document.getElementById('size-modal-sub').textContent = subtitle || '';
+  const label = optionLabel || 'Veličinu';
+  document.getElementById('size-modal-eyebrow').textContent = 'Izaberi ' + label.toLowerCase();
+  document.getElementById('size-modal-label').textContent = label;
+  const wrap = document.getElementById('size-options');
+  wrap.innerHTML = sizesCsv.split(',').map(s => {
+    const v = s.trim();
+    return `<button type="button" class="size-option" onclick="selectSize(this, '${v}')">${v}</button>`;
+  }).join('');
+  document.getElementById('size-modal-confirm').disabled = true;
+  document.getElementById('size-modal-backdrop').classList.add('open');
+  const closeBtn = document.querySelector('#size-modal-backdrop .size-modal-close');
+  if (closeBtn) closeBtn.focus();
+}
+
+function selectSize(btn, size) {
+  document.querySelectorAll('.size-option').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  sizeState.size = size;
+  document.getElementById('size-modal-confirm').disabled = false;
+}
+
+function confirmSize() {
+  if (!sizeState.name || !sizeState.size) return;
+  addToCart(`${sizeState.name} (${sizeState.size})`, sizeState.name);
+  closeSizePicker();
+}
+
+function closeSizePicker() {
+  document.getElementById('size-modal-backdrop').classList.remove('open');
+  if (sizeModalLastFocus && typeof sizeModalLastFocus.focus === 'function') sizeModalLastFocus.focus();
+  sizeModalLastFocus = null;
+}
+
+// ─── PREORDER ───
+let preorderState = { name: null };
+let preorderModalLastFocus = null;
+function openPreorder(name) {
+  preorderState = { name };
+  preorderModalLastFocus = document.activeElement;
+  document.getElementById('preorder-modal-title').textContent = name;
+  document.getElementById('preorder-email').value = '';
+  document.getElementById('preorder-modal-backdrop').classList.remove('success');
+  document.getElementById('preorder-modal-backdrop').classList.add('open');
+  const closeBtn = document.querySelector('#preorder-modal-backdrop .size-modal-close');
+  if (closeBtn) closeBtn.focus();
+}
+function closePreorder() {
+  document.getElementById('preorder-modal-backdrop').classList.remove('open');
+  if (preorderModalLastFocus && typeof preorderModalLastFocus.focus === 'function') preorderModalLastFocus.focus();
+  preorderModalLastFocus = null;
+}
+function confirmPreorder() {
+  document.getElementById('preorder-modal-backdrop').classList.add('success');
+  setTimeout(closePreorder, 2200);
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && document.getElementById('size-modal-backdrop').classList.contains('open')) {
+    closeSizePicker();
+  }
+  if (e.key === 'Escape' && document.getElementById('preorder-modal-backdrop').classList.contains('open')) {
+    closePreorder();
+  }
+});
+
+// ─── CART STATE ───
+const cart = {};
+const cartPriceKey = {}; // maps display name -> base price key
+const prices = {
+  'Neka sam isti k\'o stari moj — Bodi za bebe': 22,
+  'Sude mi — Majica': 29,
+  'Daj još jednu — Šalica': 18,
+  'Potpisani poster 2026': 45,
+  'Šumi šumi javore — Miris za auto': 9,
+  'Ne dirajte mi ravnicu — Privjesak za ključeve': 14,
+  'Juliška — čizmice/čarape': 16,
+  "Otvor' ženo kapiju — Majica": 32,
+};
+
+function addToCart(name, priceKey) {
+  cart[name] = (cart[name] || 0) + 1;
+  cartPriceKey[name] = priceKey || name;
+  updateCart();
+  // Brief shake on cart icon
+  const btn = document.getElementById('cart-btn');
+  btn.style.transform = 'scale(1.25)';
+  setTimeout(() => btn.style.transform = '', 200);
+}
+
+function changeQty(name, delta) {
+  cart[name] = (cart[name] || 0) + delta;
+  if (cart[name] <= 0) delete cart[name];
+  updateCart();
+}
+
+function priceFor(name) {
+  return prices[cartPriceKey[name] || name] || 0;
+}
+
+function updateCart() {
+  const total = Object.values(cart).reduce((a, b) => a + b, 0);
+  const totalVal = Object.entries(cart).reduce((a, [n, q]) => a + priceFor(n) * q, 0);
+
+  // Count badge
+  const countEl = document.getElementById('cart-count');
+  countEl.textContent = total;
+  countEl.classList.toggle('visible', total > 0);
+
+  // Cart btn fill
+  document.getElementById('cart-btn').classList.toggle('has-items', total > 0);
+
+  // Cart items list
+  const itemsEl = document.getElementById('cart-items');
+  const footerEl = document.getElementById('cart-footer');
+
+  if (total === 0) {
+    itemsEl.innerHTML = '<p class="cart-empty">Vaša košarica je prazna.</p>';
+    footerEl.style.display = 'none';
+  } else {
+    itemsEl.innerHTML = Object.entries(cart).map(([name, qty]) => `
+      <div class="cart-item">
+        <span class="cart-item-name">${name}</span>
+        <div class="cart-item-qty">
+          <button onclick="changeQty('${name}', -1)">−</button>
+          <span>${qty}</span>
+          <button onclick="changeQty('${name}', 1)">+</button>
+        </div>
+        <span class="cart-item-price">${priceFor(name) * qty} €</span>
+      </div>
+    `).join('');
+    document.getElementById('cart-total-val').textContent = totalVal + ' €';
+    footerEl.style.display = '';
+  }
+}
+
+// ─── SEARCH ───
+function toggleSearch() {
+  const overlay = document.getElementById('search-overlay');
+  const input = document.getElementById('search-input');
+  overlay.classList.toggle('open');
+  if (overlay.classList.contains('open')) {
+    setTimeout(() => input.focus(), 200);
+  } else {
+    input.value = '';
+    searchProducts();
+  }
+}
+function searchProducts() {
+  const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+  document.querySelectorAll('.product-card').forEach(card => {
+    const nameEl = card.querySelector('.product-name');
+    const name = nameEl ? nameEl.textContent.toLowerCase() : '';
+    card.style.display = (!q || name.includes(q)) ? '' : 'none';
+  });
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && document.getElementById('search-overlay').classList.contains('open')) {
+    toggleSearch();
+  }
+});
+
+// ─── CART PANEL TOGGLE ───
+function toggleCart() {
+  document.getElementById('cart-panel').classList.toggle('open');
+  document.getElementById('cart-backdrop').classList.toggle('open');
+}
+</script>
+
+<script>
+// ─── SCROLL REVEAL ───
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('revealed');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => revealObserver.observe(el));
+</script>
+<script>
+// ─── ACCESSIBILITY: keyboard support for clickable non-interactive elements ───
+document.querySelectorAll('[onclick]').forEach(el => {
+  const tag = el.tagName.toLowerCase();
+  if (tag === 'button' || tag === 'a' || tag === 'input') return;
+  if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+  if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
+  if (!el.hasAttribute('aria-label')) {
+    const heading = el.querySelector('.video-title, .product-name, .panel-title, .arena-title, h1, h2, h3');
+    const img = el.querySelector('img[alt]');
+    const label = heading ? heading.textContent.trim() : (img ? img.getAttribute('alt') : null);
+    if (label) el.setAttribute('aria-label', label);
+  }
+  el.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      el.click();
+    }
+  });
+});
+</script>
+</body>
+</html>

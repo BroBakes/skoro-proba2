@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Službena stranica Miroslava Škore — diskografija, koncerti, novosti i trgovina.">
+<link rel="canonical" href="https://skoro.hr/">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Miroslav Škoro">
+<meta property="og:url" content="https://skoro.hr/">
+<meta property="og:title" content="Miroslav Škoro">
+<meta property="og:description" content="Službena stranica Miroslava Škore — diskografija, koncerti, novosti i trgovina.">
+<meta property="og:image" content="https://skoro.hr/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Miroslav Škoro">
+<meta name="twitter:description" content="Službena stranica Miroslava Škore — diskografija, koncerti, novosti i trgovina.">
+<meta name="twitter:image" content="https://skoro.hr/og-image.jpg">
+<title>Miroslav Škoro – Službena stranica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Barlow+Condensed:wght@300;400;500;600;700&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+/* ─── RESET & BASE ─── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --red: #C8102E;
+  --red-dim: #9a0c23;
+  --black: #080808;
+  --white: #f4f0ed;
+  --gray: #1a1a1a;
+  --nav-h: 120px;
+}
+
+html { font-size: 16px; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  overflow: hidden;
+}
+
+/* ─── GRAIN OVERLAY ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.5;
+}
+
+/* ─── SCROLL CONTAINER ─── */
+#scroll-container {
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+/* ─── NAVBAR ─── */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-h);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  background: linear-gradient(to bottom, rgba(8,8,8,0.85) 0%, transparent 100%);
+  transition: background 0.4s ease;
+}
+
+nav.scrolled {
+  background: rgba(8,8,8,0.95);
+  backdrop-filter: blur(12px);
+}
+
+.nav-group {
+  display: flex;
+  gap: 36px;
+  align-items: center;
+}
+
+.nav-link {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(244,240,237,0.75);
+  text-decoration: none;
+  transition: color 0.25s;
+  cursor: pointer;
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  bottom: -4px;
+  height: 1px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.nav-link:hover { color: var(--white); }
+.nav-link:hover::after { transform: scaleX(1); }
+
+.nav-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-decoration: none;
+
+
+  color: var(--white);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nav-cta {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--red);
+  border: none;
+  padding: 9px 18px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--red-dim); }
+
+/* hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 6px;
+}
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--white);
+  transition: transform 0.3s, opacity 0.3s;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(8,8,8,0.98);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu .nav-link {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: rgba(244,240,237,0.85);
+  text-align: center;
+}
+.mobile-menu .nav-link:hover { color: var(--white); }
+.mobile-menu .nav-cta {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 0;
+  background: none;
+  color: rgba(244,240,237,0.85);
+}
+.mobile-menu .nav-cta:hover { color: var(--white); }
+.mobile-menu-socials {
+  display: flex;
+  gap: 28px;
+  margin-top: 24px;
+}
+.mobile-menu-socials a {
+  color: rgba(244,240,237,0.55);
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+}
+.mobile-menu-socials a:hover { color: var(--red); }
+.mobile-menu-socials svg { width: 22px; height: 22px; }
+
+/* ─── SECTIONS ─── */
+section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ─── PLACEHOLDER BG HELPER ─── */
+.bg-placeholder {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ─── SECTION 1: HERO ─── */
+#hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.hero-panel {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 60px 56px;
+  min-height: 100vh;
+}
+
+/* Left panel – concert bg */
+#panel-concerts .bg-placeholder {
+  background: url('uploads/skoro_zelimzivot0031-cc65fe3a.webp') center center / cover no-repeat;
+}
+#panel-concerts .bg-placeholder::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.18);
+}
+
+/* Right panel – shop bg */
+#panel-shop .bg-placeholder {
+  background: url('uploads/chatgpt-0424-0448.webp') center center / cover no-repeat;
+}
+#panel-shop .bg-placeholder::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+}
+
+.hero-panel:hover .bg-placeholder {
+  transform: scale(1.04);
+}
+
+.panel-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: rgba(244,240,237,0.12);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.panel-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.1) 60%, transparent 100%);
+  transition: opacity 0.4s;
+}
+.hero-panel:hover .panel-overlay {
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);
+}
+
+.panel-content {
+  position: relative;
+  z-index: 5;
+}
+
+.panel-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(244,240,237,0.55);
+  margin-bottom: 20px;
+  display: block;
+}
+
+.panel-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(44px, 5vw, 78px);
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+  color: var(--white);
+  margin-bottom: 36px;
+}
+
+.panel-title .accent-line {
+  display: block;
+  color: var(--red);
+}
+
+.btn-primary {
+  display: inline-block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: transparent;
+  border: 1px solid rgba(244,240,237,0.5);
+  padding: 14px 30px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.25s, border-color 0.25s, color 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.btn-primary:hover::before { transform: scaleX(1); }
+.btn-primary span { position: relative; z-index: 1; }
+
+.btn-red {
+  display: inline-block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--red);
+  border: 1px solid var(--red);
+  padding: 14px 30px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-red::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--white);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.btn-red:hover::before { transform: scaleX(1); }
+.btn-red:hover span { color: var(--red-dim); }
+.btn-red span { position: relative; z-index: 1; transition: color 0.25s; }
+
+#arena-content .btn-red {
+  font-size: 14px;
+  padding: 18px 42px;
+  letter-spacing: 0.3em;
+  box-shadow: 0 8px 28px rgba(200,16,46,0.35);
+}
+
+/* Placeholder image caption */
+.ph-caption {
+  display: none;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(244,240,237,0.18);
+  text-align: center;
+  pointer-events: none;
+  border: 1px solid rgba(244,240,237,0.06);
+  padding: 20px 30px;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+/* ─── SECTION 1B: ARENA ZAGREB 2026 ─── */
+#arena-2026 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+#arena-2026 .bg-placeholder {
+  background: url('uploads/insta1.webp') center top / cover no-repeat;
+  animation: arenaKenBurns 22s ease-in-out infinite alternate;
+}
+
+@keyframes arenaKenBurns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.09); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #arena-2026 .bg-placeholder { animation: none; }
+}
+
+#arena-2026 .arena-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(8,8,8,0.45) 0%, rgba(8,8,8,0.05) 32%, rgba(8,8,8,0.05) 62%, rgba(8,8,8,0.78) 100%);
+}
+
+.arena-content {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  padding-top: 82vh;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.arena-content.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .arena-content { padding-top: 78vh; }
+}
+
+/* Desktop / large screens: switch to the horizontal banner image */
+@media (min-width: 1025px) {
+  #arena-2026 .bg-placeholder {
+    background: url('uploads/veliki-teaser-2x1.webp') center center / cover no-repeat;
+  }
+  #arena-2026 .arena-overlay {
+    background: linear-gradient(to bottom, rgba(8,8,8,0.15) 0%, rgba(8,8,8,0.02) 30%, rgba(8,8,8,0.02) 66%, rgba(8,8,8,0.6) 100%);
+  }
+  .arena-content {
+    padding-top: 64vh;
+  }
+}
+
+/* ─── SECTION 2: VIDEO ─── */
+#video-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#video-section .bg-placeholder {
+  background: url('uploads/sesir-cover.jpg') center 20% / cover no-repeat;
+}
+#video-section .bg-placeholder::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.05);
+}
+
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.5) 100%);
+}
+
+.video-content {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.video-content.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.video-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 20px;
+  display: block;
+}
+
+.video-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 7vw, 100px);
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+  font-style: italic;
+  color: var(--white);
+  margin-bottom: 40px;
+  text-shadow: 0 4px 40px rgba(0,0,0,0.6);
+}
+
+/* Play icon */
+.play-corner {
+  position: absolute;
+  bottom: 48px;
+  right: 52px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+  z-index: 5;
+}
+.play-corner:hover { opacity: 1; }
+.play-corner svg { width: 36px; height: 36px; }
+.play-corner-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+/* ─── SECTION 3: MERCH ─── */
+#merch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+#merch .bg-placeholder {
+  background: url('uploads/juliska-model.webp') center center / cover no-repeat;
+}
+#merch .bg-placeholder::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(200,16,46,0.08) 0%, rgba(200,16,46,0.02) 40%, transparent 70%);
+}
+#merch:hover .bg-placeholder { transform: scale(1.03); }
+
+#merch .panel-overlay {
+  background: linear-gradient(to top, rgba(10,0,0,0.8) 0%, rgba(10,0,0,0.3) 60%, rgba(10,0,0,0.5) 100%);
+}
+
+.merch-content {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.merch-content.revealed { opacity: 1; transform: translateY(0); }
+
+.merch-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 18px;
+  display: block;
+}
+
+.merch-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(56px, 8vw, 110px);
+  letter-spacing: 0.02em;
+  color: var(--white);
+  line-height: 1.0;
+  margin-bottom: 44px;
+}
+
+/* ─── SECTION 4: FINAL VIDEO CTA ─── */
+#final-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#final-cta .bg-placeholder {
+  background: url('uploads/Screenshot 2026-04-24 165311_edited.webp') center center / cover no-repeat;
+}
+#final-cta .bg-placeholder::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+}
+
+.final-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+}
+
+.final-content {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s ease, transform 1s ease;
+  max-width: 800px;
+  padding: 0 40px;
+}
+.final-content.revealed { opacity: 1; transform: translateY(0); }
+
+.final-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 6vw, 80px);
+  letter-spacing: 0.01em;
+  font-style: italic;
+  line-height: 1.1;
+  color: var(--white);
+  margin-bottom: 14px;
+}
+
+.final-subtitle {
+  font-family: 'Barlow', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  color: rgba(244,240,237,0.5);
+  margin-bottom: 44px;
+  text-transform: uppercase;
+}
+
+/* ─── SECTION 5: FOOTER ─── */
+#footer {
+  scroll-snap-align: start;
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f4f0ed;
+  position: relative;
+  padding: 48px 40px 32px;
+  gap: 0;
+}
+
+.footer-sig-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(8,8,8,0.5);
+  margin-bottom: 6px;
+}
+
+.footer-signature {
+  height: 34px;
+  width: auto;
+  filter: invert(1);
+  opacity: 0.7;
+}
+
+.footer-social-row {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 24px;
+}
+
+.footer-social {
+  color: rgba(8,8,8,0.65);
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+}
+.footer-social:hover { color: var(--red); }
+.footer-social svg { width: 22px; height: 22px; }
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(8,8,8,0.78);
+}
+
+.footer-sep {
+  opacity: 0.3;
+}
+
+.footer-link {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(8,8,8,0.78);
+  text-decoration: none;
+  transition: color 0.2s;
+  cursor: pointer;
+}
+.footer-link:hover { color: var(--red); }
+
+.nav-brand-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 1;
+}
+
+.footer-signature {
+  height: 34px;
+  width: auto;
+  margin-bottom: 4px;
+  filter: invert(1);
+  opacity: 0.85;
+}
+
+.nav-signature {
+  height: 28px;
+  width: auto;
+  display: block;
+  opacity: 0.92;
+}
+
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  letter-spacing: 0.04em;
+  color: var(--black);
+  margin-bottom: 12px;
+}
+
+.footer-tagline {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: rgba(8,8,8,0.78);
+  margin-bottom: 28px;
+  font-style: italic;
+}
+
+.social-row {
+  display: flex;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.social-icon {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(8,8,8,0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s;
+  color: rgba(8,8,8,0.6);
+  text-decoration: none;
+}
+.social-icon:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--white);
+}
+.social-icon svg { width: 18px; height: 18px; fill: currentColor; }
+
+.footer-divider {
+  width: 40px;
+  height: 1px;
+  background: rgba(8,8,8,0.15);
+  margin-bottom: 20px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 16px;
+}
+
+.footer-link {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(8,8,8,0.78);
+  text-decoration: none;
+  transition: color 0.2s;
+  cursor: pointer;
+}
+.footer-link:hover { color: var(--red); }
+
+.footer-copy {
+  font-family: 'Barlow', sans-serif;
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(8,8,8,0.3);
+  letter-spacing: 0.08em;
+}
+
+/* ─── VIDEO MODAL ─── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: background 0.4s ease;
+}
+.modal-backdrop.open {
+  background: rgba(0,0,0,0.92);
+  pointer-events: all;
+}
+
+.modal-box {
+  width: min(90vw, 900px);
+  aspect-ratio: 16/9;
+  background: #000;
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  position: relative;
+}
+.modal-backdrop.open .modal-box {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.modal-box iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.modal-close {
+  position: absolute;
+  top: -48px;
+  right: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(244,240,237,0.6);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: color 0.2s;
+}
+.modal-close:hover { color: var(--white); }
+.modal-close svg { width: 14px; height: 14px; fill: currentColor; }
+
+/* ─── SCROLL INDICATOR ─── */
+.scroll-hint {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 10;
+  opacity: 0.45;
+  animation: bounce 2s ease infinite;
+}
+.scroll-hint span {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.scroll-hint-line {
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(to bottom, rgba(244,240,237,0.6), transparent);
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ─── RESPONSIVE LINE BREAK HELPERS ─── */
+.br-mobile { display: none; }
+.br-desktop { display: inline; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  nav {
+    padding: 0 16px;
+    justify-content: flex-start;
+  }
+  .hamburger { order: -1; }
+  .nav-brand {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .nav-group { display: none; }
+
+  :root { --nav-h: 72px; }
+
+  .nav-brand-text { font-size: 17px; letter-spacing: 0.12em; }
+  .nav-signature { height: 22px; }
+
+  .nav-group { display: none; }
+  .hamburger { display: flex; }
+
+  #hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: 100vh 100vh;
+    grid-template-rows: 100dvh 100dvh;
+  }
+
+  .hero-panel {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 40px 28px;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  #merch { display: none; }
+
+  .panel-divider {
+    top: 50%;
+    bottom: unset;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 1px;
+  }
+
+  .panel-title { font-size: 52px; }
+
+  .video-title { font-size: 48px; }
+
+  .merch-title { font-size: 60px; }
+
+  .final-title { font-size: 38px; }
+
+  .footer-brand { font-size: 16px; letter-spacing: 0.22em; margin-bottom: 4px; }
+  .footer-signature { height: 22px; }
+
+  #footer { padding: 24px 16px 18px; }
+  .footer-sig-block { margin-bottom: 18px; }
+  .footer-social-row { gap: 18px; margin-bottom: 16px; }
+  .footer-social svg { width: 18px; height: 18px; }
+  .footer-bottom { font-size: 9px; letter-spacing: 0.12em; gap: 6px; }
+  .footer-bottom .footer-link { font-size: 9px; letter-spacing: 0.12em; }
+
+  .br-mobile { display: inline; }
+  .br-desktop { display: none; }
+
+  #panel-shop .panel-title .accent-line { display: inline; }
+
+  .scroll-hint { display: none; }
+
+  .footer-links { flex-wrap: wrap; justify-content: center; gap: 16px; }
+
+  .play-corner {
+    bottom: 28px;
+    right: 50%;
+    transform: translateX(50%);
+    flex-direction: column-reverse;
+    gap: 8px;
+    opacity: 1;
+  }
+  .play-corner-label { font-size: 9px; }
+}
+
+/* ─── SECTION PROGRESS DOTS ─── */
+.progress-dots {
+  position: fixed;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 900;
+}
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(244,240,237,0.25);
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+.dot.active {
+  background: var(--white);
+  transform: scale(1.4);
+}
+#footer-section .dot.active { background: rgba(8,8,8,0.6); }
+
+/* footer dots need dark */
+body.in-footer .dot { background: rgba(8,8,8,0.2); }
+body.in-footer .dot.active { background: rgba(8,8,8,0.7); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MusicGroup",
+  "name": "Miroslav Škoro",
+  "url": "https://skoro.hr",
+  "image": "https://skoro.hr/og-image.jpg",
+  "genre": ["Pop", "Narodna glazba", "Country"],
+  "sameAs": [
+    "https://www.facebook.com/share/1EmM8K2RmQ/",
+    "https://www.instagram.com/miroslav_skoro_official",
+    "https://www.tiktok.com/@miroslav.skoro.official",
+    "https://www.youtube.com/@miroslavskoro",
+    "https://open.spotify.com/artist/5juA5GugEQ3LRByVz1G9oJ"
+  ]
+}
+</script>
+</head>
+<body>
+
+<h1 class="sr-only">Miroslav Škoro</h1>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-group">
+    <a class="nav-link" href="merch.html">Trgovina</a>
+    <a class="nav-link" href="glazba.html">Glazba</a>
+  </div>
+  <a class="nav-brand" href="#">
+    <span class="nav-brand-text">MIROSLAV ŠKORO</span>
+    <img src="uploads/potpis tata.webp" alt="Miroslav Škoro" class="nav-signature" loading="eager" fetchpriority="high">
+  </a>
+  <div class="nav-group">
+    <a class="nav-link" href="koncerti.html">Koncerti</a>
+    <a class="nav-cta" href="mailto:info@campus.hr">Kontakt</a>
+  </div>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()" role="button" tabindex="0" aria-label="Otvori izbornik" aria-expanded="false" aria-controls="mobile-menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+    <a class="nav-link" href="merch.html" onclick="toggleMenu()">Trgovina</a>
+  <a class="nav-link" href="glazba.html" onclick="toggleMenu()">Glazba</a>
+  <a class="nav-link" href="koncerti.html" onclick="toggleMenu()">Koncerti</a>
+  <a class="nav-cta" href="mailto:info@campus.hr" onclick="toggleMenu()">Kontakt</a>
+  <div class="mobile-menu-socials">
+    <a href="https://www.facebook.com/share/1EmM8K2RmQ/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+    <a href="https://www.instagram.com/miroslav_skoro_official?igsh=MTlrdnY5Y3c5bG5qYQ==" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+    <a href="https://www.tiktok.com/@miroslav.skoro.official?_r=1&amp;_t=ZN-96ShRfe3tRe" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg></a>
+    <a href="https://youtube.com/playlist?list=PL5o2UcNXEa5mmt5ZpS36lLHGyyTYqUh13&amp;si=RjidFqHubqVrwfvp" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="rgba(8,8,8,0.8)"/></svg></a>
+    <a href="https://open.spotify.com/artist/5juA5GugEQ3LRByVz1G9oJ?si=rGlrHQDBQ3KgiNSYigfB1A" target="_blank" rel="noopener" aria-label="Spotify"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.622.622 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.622.622 0 1 1-.277-1.215c3.809-.87 7.077-.496 9.712 1.115a.623.623 0 0 1 .207.857zm1.224-2.722a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 0 1-.973-.519.781.781 0 0 1 .519-.972c3.632-1.102 8.147-.568 11.234 1.328a.78.78 0 0 1 .257 1.072zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.937.937 0 1 1-.543-1.793c3.532-1.072 9.404-.865 13.115 1.338a.937.937 0 0 1-.954 1.612z"/></svg></a>
+  </div>
+</div>
+
+<!-- PROGRESS DOTS -->
+<div class="progress-dots" id="progress-dots">
+  <div class="dot active" onclick="goToSection(0)"></div>
+  <div class="dot" onclick="goToSection(1)"></div>
+  <div class="dot" onclick="goToSection(2)"></div>
+  <div class="dot" onclick="goToSection(3)"></div>
+  <div class="dot" onclick="goToSection(4)"></div>
+  <div class="dot" onclick="goToSection(5)"></div>
+</div>
+
+<!-- SCROLL CONTAINER -->
+<div id="scroll-container">
+
+  <!-- 1. ARENA ZAGREB 2026 (najvažniji koncert godine) -->
+  <section id="arena-2026" onclick="location.href='https://www.eventim.hr/event/miroslav-skoro-arena-zagreb-21735408/'">
+    <div class="bg-placeholder" role="img" aria-label="Vrijedilo je — Arena Zagreb, 19. 12. 2026."></div>
+    <div class="arena-overlay"></div>
+    <div class="arena-content" id="arena-content">
+      <a class="btn-red" href="https://www.eventim.hr/event/miroslav-skoro-arena-zagreb-21735408/" target="_blank" rel="noopener"><span>Ulaznice</span></a>
+    </div>
+  </section>
+
+  <!-- 2. HERO -->
+  <section id="hero">
+    <!-- Left: Concerts -->
+    <div class="hero-panel" id="panel-concerts" onclick="location.href='#'">
+      <div class="bg-placeholder" id="bg-concerts"></div>
+      <div class="panel-overlay"></div>
+      <div class="panel-content">
+        <span class="panel-label">Koncerti 2026.</span>
+        <h2 class="panel-title">
+          Vidimo se<br>
+          <span class="accent-line">uživo</span>
+        </h2>
+        <a class="btn-primary" href="koncerti.html"><span>Saznaj više</span></a>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="panel-divider"></div>
+
+    <!-- Right: Shop -->
+    <div class="hero-panel" id="panel-shop" onclick="location.href='#'">
+      <div class="bg-placeholder" id="bg-shop"></div>
+      <div class="ph-caption">fotografija — merch kolekcija</div>
+      <div class="panel-overlay"></div>
+      <div class="panel-content">
+        <span class="panel-label">Trgovina</span>
+        <h2 class="panel-title">
+          Majice,<span class="br-desktop"> </span><br class="br-mobile">CD-i<br class="br-desktop">
+          <span class="accent-line">&amp; više</span>
+        </h2>
+        <a class="btn-primary" href="merch.html"><span>Kupi sada</span></a>
+      </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-hint-line"></div>
+    </div>
+  </section>
+
+  <!-- 3. VIDEO -->
+  <section id="video-section">
+    <div class="bg-placeholder"></div>
+    <div class="video-overlay"></div>
+
+    <div class="video-content" id="video-content">
+      <span class="video-label">Novi video</span>
+      <h2 class="video-title">Šešir</h2>
+      <button class="btn-primary" onclick="openModal()"><span>Pogledaj sada</span></button>
+    </div>
+
+    <!-- Play icon bottom right -->
+    <div class="play-corner" onclick="openModal()">
+      <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="18" cy="18" r="17" stroke="rgba(244,240,237,0.6)" stroke-width="1"/>
+        <path d="M15 12l10 6-10 6V12z" fill="rgba(244,240,237,0.85)"/>
+      </svg>
+      <span class="play-corner-label">Reproduciraj</span>
+    </div>
+  </section>
+
+  <!-- 4. MERCH -->
+  <section id="merch" onclick="location.href='#'">
+    <div class="bg-placeholder"></div>
+    <div class="ph-caption" style="z-index:2">fotografija — merchandise kampanja</div>
+    <div class="panel-overlay"></div>
+
+    <div class="merch-content" id="merch-content">
+      <span class="merch-eyebrow">Ekskluzivna kolekcija</span>
+      <h2 class="merch-title">Merch&shy;andise</h2>
+      <button class="btn-primary" onclick="event.stopPropagation();location.href='merch.html'">
+        <span>Kupi odmah</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 5. FINAL CTA -->
+  <section id="final-cta">
+    <div class="bg-placeholder"></div>
+    <div class="ph-caption" style="z-index:2">fotografija — domovina moment</div>
+    <div class="final-overlay"></div>
+
+    <div class="final-content" id="final-content">
+      <h2 class="final-title">Moja<br>Juliška</h2>
+      <p class="final-subtitle">Klasik koji se ne zaboravlja</p>
+      <a class="btn-primary" href="https://youtu.be/rFuy2A5MCvY" target="_blank"><span>Pogledaj sada</span></a>
+    </div>
+  </section>
+
+  <!-- 6. FOOTER -->
+  <footer id="footer">
+    <div class="footer-sig-block">
+      <p class="footer-brand">MIROSLAV ŠKORO</p>
+      <img src="uploads/potpis tata.webp" alt="Miroslav Škoro" class="footer-signature" loading="lazy" decoding="async">
+    </div>
+
+    <div class="footer-social-row">
+      <a class="footer-social" href="https://www.facebook.com/share/1EmM8K2RmQ/" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </a>
+      <a class="footer-social" href="https://www.instagram.com/miroslav_skoro_official?igsh=MTlrdnY5Y3c5bG5qYQ==" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a class="footer-social" href="https://www.tiktok.com/@miroslav.skoro.official?_r=1&amp;_t=ZN-96ShRfe3tRe" target="_blank" rel="noopener" aria-label="TikTok">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+    </a>
+    <a class="footer-social" href="https://youtube.com/playlist?list=PL5o2UcNXEa5mmt5ZpS36lLHGyyTYqUh13&amp;si=RjidFqHubqVrwfvp" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#080808"/></svg>
+      </a>
+      <a class="footer-social" href="https://open.spotify.com/artist/5juA5GugEQ3LRByVz1G9oJ?si=rGlrHQDBQ3KgiNSYigfB1A" target="_blank" rel="noopener" aria-label="Spotify">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.622.622 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.622.622 0 1 1-.277-1.215c3.809-.87 7.077-.496 9.712 1.115a.623.623 0 0 1 .207.857zm1.224-2.722a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 0 1-.973-.519.781.781 0 0 1 .519-.972c3.632-1.102 8.147-.568 11.234 1.328a.78.78 0 0 1 .257 1.072zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.937.937 0 1 1-.543-1.793c3.532-1.072 9.404-.865 13.115 1.338a.937.937 0 0 1-.954 1.612z"/></svg>
+      </a>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Miroslav Škoro</span>
+      <span class="footer-sep">|</span>
+      <a class="footer-link" href="politika-privatnosti.html">Politika privatnosti</a>
+      <span class="footer-sep">|</span>
+      <a class="footer-link" href="uvjeti-koristenja.html">Uvjeti korištenja</a>
+      <span class="footer-sep">|</span>
+      <a class="footer-link" href="mailto:nikolina@campus.hr">Booking</a>
+      <span class="footer-sep">|</span>
+      <a class="footer-link" href="mailto:info@campus.hr">Mediji</a>
+    </div>
+  </footer>
+
+</div><!-- /scroll-container -->
+
+<!-- VIDEO MODAL -->
+<div class="modal-backdrop" id="modal" onclick="closeModalOnBackdrop(event)" role="dialog" aria-modal="true" aria-label="Video player">
+  <div class="modal-box" id="modal-box">
+    <button class="modal-close" onclick="closeModal()">
+      <svg viewBox="0 0 14 14"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Zatvori
+    </button>
+    <iframe id="yt-iframe" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+  </div>
+</div>
+
+<script>
+// ─── SCROLL SNAP SECTION DETECTION ───
+const container = document.getElementById('scroll-container');
+const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
+function collectSections() {
+  if (isMobile()) {
+    return [
+      document.getElementById('arena-2026'),
+      document.getElementById('panel-concerts'),
+      document.getElementById('panel-shop'),
+      document.getElementById('video-section'),
+      document.getElementById('final-cta'),
+      document.getElementById('footer')
+    ].filter(Boolean);
+  }
+  return [...document.querySelectorAll('#scroll-container > section, #scroll-container > footer')];
+}
+let sections = collectSections();
+const dots = document.querySelectorAll('.dot');
+const navbar = document.getElementById('navbar');
+let currentSection = 0;
+
+function updateDots(idx) {
+  dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+  // Light footer = dark dots
+  const inFooter = idx === sections.length - 1;
+  document.body.classList.toggle('in-footer', inFooter);
+}
+
+function goToSection(idx) {
+  sections[idx].scrollIntoView({ behavior: 'smooth' });
+}
+
+// ─── INTERSECTION OBSERVER: scroll reveals ───
+const revealEls = document.querySelectorAll('.arena-content, .video-content, .merch-content, .final-content');
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('revealed');
+  });
+}, { threshold: 0.25 });
+
+revealEls.forEach(el => revealObserver.observe(el));
+
+// ─── SECTION OBSERVER ───
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const idx = sections.indexOf(e.target);
+      if (idx !== -1) {
+        currentSection = idx;
+        updateDots(idx);
+      }
+    }
+  });
+}, { root: container, threshold: 0.5 });
+
+sections.forEach(s => sectionObserver.observe(s));
+
+// ─── REBUILD ON RESIZE ───
+let lastMobile = isMobile();
+window.addEventListener('resize', () => {
+  if (isMobile() !== lastMobile) {
+    lastMobile = isMobile();
+    sections.forEach(s => sectionObserver.unobserve(s));
+    sections = collectSections();
+    sections.forEach(s => sectionObserver.observe(s));
+  }
+});
+
+// ─── NAVBAR SCROLL ───
+container.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', container.scrollTop > 80);
+}, { passive: true });
+
+// ─── KEYBOARD NAV ───
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+    e.preventDefault();
+    goToSection(Math.min(currentSection + 1, sections.length - 1));
+  }
+  if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+    e.preventDefault();
+    goToSection(Math.max(currentSection - 1, 0));
+  }
+  if (e.key === 'Escape') closeModal();
+});
+
+// ─── VIDEO MODAL ───
+const modal = document.getElementById('modal');
+const ytIframe = document.getElementById('yt-iframe');
+// Miroslav Škoro official YouTube video
+const VIDEO_URL = 'https://www.youtube.com/embed/k_JaWisg-d8?autoplay=1&rel=0';
+
+function openModal() {
+  window.modalLastFocus = document.activeElement;
+  ytIframe.src = VIDEO_URL;
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  const closeBtn = modal.querySelector('.modal-close');
+  if (closeBtn) closeBtn.focus();
+}
+
+function closeModal() {
+  modal.classList.remove('open');
+  setTimeout(() => { ytIframe.src = ''; }, 400);
+  document.body.style.overflow = '';
+  if (window.modalLastFocus && typeof window.modalLastFocus.focus === 'function') window.modalLastFocus.focus();
+  window.modalLastFocus = null;
+}
+
+function closeModalOnBackdrop(e) {
+  if (e.target === modal) closeModal();
+}
+
+// ─── MOBILE MENU ───
+function toggleMenu() {
+  const menu = document.getElementById('mobile-menu');
+  const ham = document.getElementById('hamburger');
+  menu.classList.toggle('open');
+  ham.classList.toggle('open');
+  ham.setAttribute('aria-expanded', ham.classList.contains('open') ? 'true' : 'false');
+}
+
+// ─── TOUCH SNAP (instant page-flip on mobile) ───
+let touchStartY = null;
+let snapBusy = false;
+let snapDecided = false;
+
+container.addEventListener('touchstart', (e) => {
+  if (!isMobile() || snapBusy) return;
+  touchStartY = e.touches[0].clientY;
+  snapDecided = false;
+}, { passive: true });
+
+container.addEventListener('touchmove', (e) => {
+  if (!isMobile()) return;
+  // Block all native scrolling during/after a snap decision so the next section can't peek
+  if (snapBusy || snapDecided) { e.preventDefault(); return; }
+  if (touchStartY === null) return;
+  const dy = touchStartY - e.touches[0].clientY;
+  // Even tiny drags: prevent native scroll, decide direction at very low threshold
+  e.preventDefault();
+  if (Math.abs(dy) > 8) {
+    snapDecided = true;
+    snapBusy = true;
+    const dir = dy > 0 ? 1 : -1;
+    const next = Math.max(0, Math.min(sections.length - 1, currentSection + dir));
+    if (next !== currentSection) goToSection(next);
+    touchStartY = null;
+    setTimeout(() => { snapBusy = false; snapDecided = false; }, 650);
+  }
+}, { passive: false });
+
+container.addEventListener('touchend', () => { touchStartY = null; }, { passive: true });
+container.addEventListener('touchcancel', () => { touchStartY = null; }, { passive: true });
+</script>
+
+<script>
+// ─── ACCESSIBILITY: keyboard support for clickable non-interactive elements ───
+document.querySelectorAll('[onclick]').forEach(el => {
+  const tag = el.tagName.toLowerCase();
+  if (tag === 'button' || tag === 'a' || tag === 'input') return;
+  if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+  if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
+  if (!el.hasAttribute('aria-label')) {
+    const heading = el.querySelector('.video-title, .product-name, .panel-title, .arena-title, h1, h2, h3');
+    const img = el.querySelector('img[alt]');
+    const label = heading ? heading.textContent.trim() : (img ? img.getAttribute('alt') : null);
+    if (label) el.setAttribute('aria-label', label);
+  }
+  el.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      el.click();
+    }
+  });
+});
+</script>
+</body>
+</html>

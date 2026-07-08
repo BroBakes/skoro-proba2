@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Singlovi Miroslava Škore od 2016. do danas.">
+<link rel="canonical" href="https://skoro.hr/singlovi.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Miroslav Škoro">
+<meta property="og:url" content="https://skoro.hr/singlovi.html">
+<meta property="og:title" content="Singlovi — Miroslav Škoro">
+<meta property="og:description" content="Singlovi Miroslava Škore od 2016. do danas.">
+<meta property="og:image" content="https://skoro.hr/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Singlovi — Miroslav Škoro">
+<meta name="twitter:description" content="Singlovi Miroslava Škore od 2016. do danas.">
+<meta name="twitter:image" content="https://skoro.hr/og-image.jpg">
+<title>Singlovi — Miroslav Škoro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Barlow+Condensed:wght@300;400;500;600;700&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --red: #C8102E;
+  --black: #080808;
+  --white: #ffffff;
+  --off: #f5f4f2;
+  --gray: #888;
+  --nav-h: 120px;
+}
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: 'Barlow', sans-serif;
+}
+
+/* ─── NAVBAR ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  z-index: 1000;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 40px;
+  background: var(--black);
+  border-bottom: 1px solid rgba(244,240,237,0.07);
+}
+
+.nav-left { display: flex; align-items: center; }
+.nav-right { display: flex; align-items: center; justify-content: flex-end; }
+
+.nav-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-decoration: none;
+  justify-self: center;
+}
+.nav-brand-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 1;
+}
+.nav-signature {
+  height: 28px;
+  width: auto;
+  display: block;
+  opacity: 0.88;
+}
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px;
+  background: none;
+  border: none;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: var(--white);
+  transition: transform 0.3s, opacity 0.3s;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* Drawer */
+.drawer-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1050;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.4s;
+}
+.drawer-backdrop.open { opacity: 1; pointer-events: all; }
+
+.nav-drawer {
+  position: fixed; top: 0; left: 0; bottom: 0;
+  width: 300px;
+  background: var(--black);
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  padding: 120px 48px 48px;
+  gap: 36px;
+  transform: translateX(-100%);
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border-right: 1px solid rgba(244,240,237,0.06);
+}
+.nav-drawer.open { transform: translateX(0); }
+
+.drawer-close {
+  position: absolute; top: 36px; right: 28px;
+  background: none; border: none; cursor: pointer;
+  color: rgba(244,240,237,0.4); font-size: 22px;
+  transition: color 0.2s;
+}
+.drawer-close:hover { color: white; }
+
+.drawer-socials {
+  display: flex;
+  gap: 24px;
+  margin-top: 28px;
+}
+.drawer-socials a {
+  color: rgba(244,240,237,0.45);
+  transition: color 0.2s;
+  display: flex; align-items: center;
+}
+.drawer-socials a:hover { color: var(--red); }
+.drawer-socials svg { width: 20px; height: 20px; }
+
+.drawer-link {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 600;
+  color: rgba(244,240,237,0.65);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  transition: color 0.25s;
+  position: relative;
+  display: inline-block;
+}
+.drawer-link::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 100%;
+  bottom: -4px;
+  height: 1px;
+  background: var(--red);
+  transition: right 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.drawer-link:hover, .drawer-link.active { color: white; }
+.drawer-link:hover::after, .drawer-link.active::after { right: 0; }
+
+/* ─── HERO ─── */
+.singles-hero {
+  padding-top: calc(var(--nav-h) + 72px);
+  padding-bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.hero-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.32em; text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 14px;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 7vw, 88px);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--black);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.hero-subtitle {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+.hero-rule {
+  width: 32px; height: 1px;
+  background: var(--red);
+  margin: 24px auto 0;
+}
+
+/* ─── SINGLES GRID ─── */
+.singles-section {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 48px 40px 96px;
+}
+.singles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+.single-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+.single-cover {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #ece8e4;
+  box-shadow: 0 12px 32px rgba(8,8,8,0.12);
+  transition: box-shadow 0.4s ease, transform 0.4s ease;
+}
+.single-cover img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.single-card:hover .single-cover {
+  box-shadow: 0 20px 48px rgba(8,8,8,0.22);
+  transform: translateY(-3px);
+}
+.single-card:hover .single-cover img {
+  transform: scale(1.05);
+}
+.single-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(8,8,8,0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.35s ease;
+}
+.single-card:hover .single-overlay {
+  background: rgba(8,8,8,0.55);
+}
+.single-overlay-cta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--red);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.single-card:hover .single-overlay-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+.single-overlay-cta svg {
+  width: 12px; height: 12px;
+  fill: currentColor;
+}
+.single-meta {
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.single-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--black);
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  text-wrap: pretty;
+}
+.single-year {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+@media (max-width: 1024px) {
+  .singles-grid { grid-template-columns: repeat(3, 1fr); gap: 26px; }
+}
+@media (max-width: 768px) {
+  .singles-hero { padding-top: calc(var(--nav-h) + 36px); padding-bottom: 24px; }
+  .hero-title { font-size: 38px; }
+  .singles-section { padding: 32px 20px 64px; }
+  .singles-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .single-meta { padding-top: 12px; }
+  .single-title { font-size: 15px; }
+  .single-year { font-size: 10px; }
+  /* Always show CTA on touch — hover doesn't exist */
+  .single-overlay { background: linear-gradient(to top, rgba(8,8,8,0.55) 0%, transparent 55%); }
+}
+
+/* ─── OLD HERO (kept for footer styles — hidden via class) ─── */
+.album-hero { display: none; }
+  padding-top: calc(var(--nav-h) + 64px);
+  padding-bottom: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.album-art-wrap {
+  width: min(480px, 72vw);
+  aspect-ratio: 1;
+  position: relative;
+  margin-bottom: 36px;
+}
+
+.album-art-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 24px 80px rgba(8,8,8,0.18);
+}
+
+.album-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.album-year {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.album-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 3.5vw, 38px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--black);
+  line-height: 1.1;
+}
+
+.album-artist {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-top: 4px;
+}
+
+/* ─── DIVIDER ─── */
+.section-rule {
+  width: min(520px, 80vw);
+  height: 1px;
+  background: rgba(8,8,8,0.1);
+  margin: 0 auto 64px;
+}
+
+/* ─── VIDEO BLOCKS ─── */
+.videos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 64px;
+  padding: 0 40px 96px;
+}
+
+.video-block {
+  width: min(720px, 100%);
+  cursor: pointer;
+}
+
+.video-thumb {
+  width: 100%;
+  aspect-ratio: 16/9;
+  position: relative;
+  overflow: hidden;
+  background: #111;
+}
+
+.video-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.video-block {
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.video-block:hover {
+  transform: translateY(-5px);
+}
+.video-block:hover .video-thumb img {
+  transform: scale(1.04);
+}
+
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0);
+  transition: background 0.35s;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 20px 24px;
+}
+
+.video-block:hover .video-overlay {
+  background: rgba(0,0,0,0.22);
+}
+
+.play-btn {
+  width: 48px;
+  height: 48px;
+  background: rgba(255,255,255,0.92);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s, background 0.25s;
+  flex-shrink: 0;
+}
+.video-block:hover .play-btn {
+  transform: scale(1.1);
+  background: white;
+}
+.play-btn svg {
+  width: 16px;
+  height: 16px;
+  margin-left: 3px;
+  fill: var(--black);
+}
+
+.video-info {
+  padding: 16px 0 0;
+}
+
+.video-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--black);
+  letter-spacing: 0.01em;
+}
+
+.video-type {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-top: 4px;
+}
+
+/* ─── VIDEO MODAL ─── */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: background 0.4s;
+}
+.modal-backdrop.open {
+  background: rgba(0,0,0,0.92);
+  pointer-events: all;
+}
+
+.modal-box {
+  width: min(90vw, 960px);
+  aspect-ratio: 16/9;
+  background: #000;
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.4s, transform 0.4s;
+  position: relative;
+}
+.modal-backdrop.open .modal-box {
+  opacity: 1;
+  transform: scale(1);
+}
+.modal-box iframe {
+  width: 100%; height: 100%;
+  border: none;
+  display: block;
+}
+.modal-close {
+  position: absolute;
+  top: -48px; right: 0;
+  background: none; border: none;
+  cursor: pointer;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.26em; text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  display: flex; align-items: center; gap: 10px;
+  transition: color 0.2s;
+}
+.modal-close:hover { color: white; }
+
+/* ─── FOOTER ─── */
+.page-footer {
+  background: var(--black);
+  padding: 48px 40px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.footer-sig-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px; font-weight: 600;
+  letter-spacing: 0.28em; text-transform: uppercase;
+  color: rgba(244,240,237,0.3);
+  margin-bottom: 6px;
+}
+.footer-signature {
+  height: 34px; width: auto; opacity: 0.45;
+}
+
+.footer-social-row {
+  display: flex; gap: 32px; margin-bottom: 24px;
+}
+.footer-social {
+  color: rgba(244,240,237,0.35);
+  transition: color 0.2s; display: flex; align-items: center;
+}
+.footer-social:hover { color: var(--red); }
+.footer-social svg { width: 20px; height: 20px; }
+
+.footer-bottom {
+  display: flex; align-items: center; gap: 10px;
+  flex-wrap: wrap; justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(244,240,237,0.6);
+}
+.footer-sep { opacity: 0.4; }
+.footer-link-bottom {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(244,240,237,0.6);
+  text-decoration: none; transition: color 0.2s;
+}
+.footer-link-bottom:hover { color: var(--red); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  :root { --nav-h: 60px; }
+  nav {
+    padding: 0 16px;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+  }
+  .nav-left { grid-column: 1; justify-self: start; }
+  .nav-brand {
+    grid-column: 2;
+    justify-self: center;
+    align-items: center;
+  }
+  .nav-brand-text { font-size: 13px; letter-spacing: 0.1em; }
+  .nav-signature { height: 18px; }
+  .nav-right { grid-column: 3; justify-self: end; display: flex; }
+  .videos { padding: 0 20px 64px; gap: 44px; }
+  .album-art-wrap { width: min(340px, 80vw); }
+  .footer-brand { margin-bottom: 4px; }
+
+  /* Mobile menu: fullscreen overlay */
+  .drawer-backdrop { display: none; }
+  .nav-drawer {
+    width: 100%;
+    right: 0;
+    background: rgba(8,8,8,0.98);
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    border-right: none;
+    transform: translateY(-100%);
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .nav-drawer.open { transform: translateY(0); }
+  .drawer-close { top: 24px; right: 24px; font-size: 22px; }
+  .drawer-link {
+    font-size: 22px;
+    color: rgba(244,240,237,0.85);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+  .drawer-link:hover, .drawer-link.active { color: var(--white); }
+  .drawer-socials { margin-top: 16px; gap: 28px; }
+  .drawer-socials svg { width: 22px; height: 22px; }
+}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.reveal.revealed { opacity: 1; transform: translateY(0); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Početna",
+      "item": "https://skoro.hr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Glazba",
+      "item": "https://skoro.hr/glazba.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Singlovi",
+      "item": "https://skoro.hr/singlovi.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- DRAWER BACKDROP -->
+<div class="drawer-backdrop" id="drawer-backdrop" onclick="closeDrawer()"></div>
+
+<!-- NAV DRAWER -->
+<div class="nav-drawer" id="nav-drawer">
+  <button class="drawer-close" onclick="closeDrawer()">&#x2715;</button>
+  <a class="drawer-link" href="index.html">Naslovnica</a>
+  <a class="drawer-link active" href="glazba.html">Glazba</a>
+  <a class="drawer-link" href="koncerti.html">Koncerti</a>
+  <a class="drawer-link" href="merch.html">Trgovina</a>
+  <a class="drawer-link" href="mailto:info@campus.hr">Kontakt</a>
+  <div class="drawer-socials">
+    <a href="https://www.facebook.com/share/1EmM8K2RmQ/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+    <a href="https://www.instagram.com/miroslav_skoro_official?igsh=MTlrdnY5Y3c5bG5qYQ==" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+    <a href="https://www.tiktok.com/@miroslav.skoro.official?_r=1&amp;_t=ZN-96ShRfe3tRe" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg></a>
+    <a href="https://youtube.com/playlist?list=PL5o2UcNXEa5mmt5ZpS36lLHGyyTYqUh13&amp;si=RjidFqHubqVrwfvp" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="rgba(8,8,8,0.8)"/></svg></a>
+    <a href="https://open.spotify.com/artist/5juA5GugEQ3LRByVz1G9oJ?si=rGlrHQDBQ3KgiNSYigfB1A" target="_blank" rel="noopener" aria-label="Spotify"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.622.622 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.622.622 0 1 1-.277-1.215c3.809-.87 7.077-.496 9.712 1.115a.623.623 0 0 1 .207.857zm1.224-2.722a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 0 1-.973-.519.781.781 0 0 1 .519-.972c3.632-1.102 8.147-.568 11.234 1.328a.78.78 0 0 1 .257 1.072zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.937.937 0 1 1-.543-1.793c3.532-1.072 9.404-.865 13.115 1.338a.937.937 0 0 1-.954 1.612z"/></svg></a>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-left">
+    <button class="hamburger" id="hamburger" onclick="openDrawer()" aria-label="Otvori izbornik" aria-expanded="false" aria-controls="nav-drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <a class="nav-brand" href="index.html">
+    <span class="nav-brand-text">MIROSLAV ŠKORO</span>
+    <img src="uploads/potpis tata.webp" alt="Miroslav Škoro" class="nav-signature" loading="eager" fetchpriority="high">
+  </a>
+  <div class="nav-right"></div>
+</nav>
+
+<!-- HERO -->
+<div class="singles-hero">
+  <span class="hero-eyebrow">Miroslav Škoro</span>
+  <h1 class="hero-title">Singlovi</h1>
+  <p class="hero-subtitle">2016. – danas</p>
+  <div class="hero-rule"></div>
+</div>
+
+<!-- SINGLES GRID -->
+<section class="singles-section">
+  <div class="singles-grid reveal">
+
+    <a class="single-card" href="https://push.fm/fl/6pmkrdrj" target="_blank" rel="noopener noreferrer">
+      <div class="single-cover">
+        <img src="uploads/sesir-cover.jpg" alt="Šešir" loading="lazy" decoding="async">
+        <div class="single-overlay">
+          <span class="single-overlay-cta">
+            <svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6V2z"/></svg>
+            Poslušaj singl
+          </span>
+        </div>
+      </div>
+      <div class="single-meta">
+        <p class="single-title">Šešir</p>
+        <p class="single-year">2026.</p>
+      </div>
+    </a>
+
+    <a class="single-card" href="https://push.fm/fl/qpuugqlh" target="_blank" rel="noopener noreferrer">
+      <div class="single-cover">
+        <img src="uploads/zastava-cover.webp" alt="Zastava" loading="lazy" decoding="async">
+        <div class="single-overlay">
+          <span class="single-overlay-cta">
+            <svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6V2z"/></svg>
+            Poslušaj singl
+          </span>
+        </div>
+      </div>
+      <div class="single-meta">
+        <p class="single-title">Zastava</p>
+        <p class="single-year">2025.</p>
+      </div>
+    </a>
+
+    <a class="single-card" href="https://push.fm/fl/jpxf8luq" target="_blank" rel="noopener noreferrer">
+      <div class="single-cover">
+        <img src="uploads/godina-je-previse-cover.webp" alt="Godina je previše" loading="lazy" decoding="async">
+        <div class="single-overlay">
+          <span class="single-overlay-cta">
+            <svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6V2z"/></svg>
+            Poslušaj singl
+          </span>
+        </div>
+      </div>
+      <div class="single-meta">
+        <p class="single-title">Godina je previše</p>
+        <p class="single-year">2025.</p>
+      </div>
+    </a>
+
+    <a class="single-card" href="https://push.fm/fl/6ibxyhjt" target="_blank" rel="noopener noreferrer">
+      <div class="single-cover">
+        <img src="uploads/zito-raste-cover.webp" alt="Žito raste" loading="lazy" decoding="async">
+        <div class="single-overlay">
+          <span class="single-overlay-cta">
+            <svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6V2z"/></svg>
+            Poslušaj singl
+          </span>
+        </div>
+      </div>
+      <div class="single-meta">
+        <p class="single-title">Žito raste</p>
+        <p class="single-year">2024.</p>
+      </div>
+    </a>
+
+    <a class="single-card" href="https://push.fm/fl/tni9yvrk" target="_blank" rel="noopener noreferrer">
+      <div class="single-cover">
+        <img src="uploads/sve-postivam-svoje-uzivam-cover.jpg" alt="Sve poštivam, svoje uživam" loading="lazy" decoding="async">
+        <div class="single-overlay">
+          <span class="single-overlay-cta">
+            <svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6V2z"/></svg>
+            Poslušaj singl
+          </span>
+        </div>
+      </div>
+      <div class="single-meta">
+        <p class="single-title">Sve poštivam, svoje uživam</p>
+        <p class="single-year">2024.</p>
+      </div>
+    </a>
+
+    <a class="single-card" href="https://push.fm/fl/ephnpnsa" target="_blank" rel="noopener noreferrer">
+      <div class="single-cover">
+        <img src="uploads/baja-cover.webp" alt="Baja" loading="lazy" decoding="async">
+        <div class="single-overlay">
+          <span class="single-overlay-cta">
+            <svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6V2z"/></svg>
+            Poslušaj singl
+          </span>
+        </div>
+      </div>
+      <div class="single-meta">
+        <p class="single-title">Baja</p>
+        <p class="single-year">2024.</p>
+      </div>
+    </a>
+
+    <a class="single-card" href="https://push.fm/fl/db6ypzla" target="_blank" rel="noopener noreferrer">
+      <div class="single-cover">
+        <img src="uploads/zlatne-strune-cover.jpg" alt="Zlatne strune" loading="lazy" decoding="async">
+        <div class="single-overlay">
+          <span class="single-overlay-cta">
+            <svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6V2z"/></svg>
+            Poslušaj singl
+          </span>
+        </div>
+      </div>
+      <div class="single-meta">
+        <p class="single-title">Zlatne strune</p>
+        <p class="single-year">2024.</p>
+      </div>
+    </a>
+
+    <a class="single-card" href="https://push.fm/fl/mstsbh8c" target="_blank" rel="noopener noreferrer">
+      <div class="single-cover">
+        <img src="uploads/volim-zivot-cover.webp" alt="Volim život" loading="lazy" decoding="async">
+        <div class="single-overlay">
+          <span class="single-overlay-cta">
+            <svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6V2z"/></svg>
+            Poslušaj singl
+          </span>
+        </div>
+      </div>
+      <div class="single-meta">
+        <p class="single-title">Volim život</p>
+        <p class="single-year">2023.</p>
+      </div>
+    </a>
+
+    <a class="single-card" href="https://push.fm/fl/randegdv" target="_blank" rel="noopener noreferrer">
+      <div class="single-cover">
+        <img src="uploads/leti-sokole-cover.jpg" alt="Leti sokole" loading="lazy" decoding="async">
+        <div class="single-overlay">
+          <span class="single-overlay-cta">
+            <svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6V2z"/></svg>
+            Poslušaj singl
+          </span>
+        </div>
+      </div>
+      <div class="single-meta">
+        <p class="single-title">Leti sokole</p>
+        <p class="single-year">2023.</p>
+      </div>
+    </a>
+
+    <a class="single-card" href="https://push.fm/fl/imxkgnzd" target="_blank" rel="noopener noreferrer">
+      <div class="single-cover">
+        <img src="uploads/daj-jos-jednu-cover.webp" alt="Daj još jednu" loading="lazy" decoding="async">
+        <div class="single-overlay">
+          <span class="single-overlay-cta">
+            <svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6V2z"/></svg>
+            Poslušaj singl
+          </span>
+        </div>
+      </div>
+      <div class="single-meta">
+        <p class="single-title">Daj još jednu</p>
+        <p class="single-year">2022.</p>
+      </div>
+    </a>
+
+    <a class="single-card" href="https://push.fm/fl/euxh270k" target="_blank" rel="noopener noreferrer">
+      <div class="single-cover">
+        <img src="uploads/gnjurcu-vrijeme-prolazi-cover.webp" alt="Gnjurcu vrijeme prolazi" loading="lazy" decoding="async">
+        <div class="single-overlay">
+          <span class="single-overlay-cta">
+            <svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6V2z"/></svg>
+            Poslušaj singl
+          </span>
+        </div>
+      </div>
+      <div class="single-meta">
+        <p class="single-title">Gnjurcu vrijeme prolazi</p>
+        <p class="single-year">2022.</p>
+      </div>
+    </a>
+
+    <a class="single-card" href="https://push.fm/fl/zl6qitck" target="_blank" rel="noopener noreferrer">
+      <div class="single-cover">
+        <img src="uploads/to-sto-srce-zeli-cover.webp" alt="To što srce želi" loading="lazy" decoding="async">
+        <div class="single-overlay">
+          <span class="single-overlay-cta">
+            <svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6V2z"/></svg>
+            Poslušaj singl
+          </span>
+        </div>
+      </div>
+      <div class="single-meta">
+        <p class="single-title">To što srce želi</p>
+        <p class="single-year">2022.</p>
+      </div>
+    </a>
+
+    <a class="single-card" href="https://push.fm/fl/lnltsgzz" target="_blank" rel="noopener noreferrer">
+      <div class="single-cover">
+        <img src="uploads/izdajnici-i-heroji-cover.webp" alt="Izdajnici i heroji" loading="lazy" decoding="async">
+        <div class="single-overlay">
+          <span class="single-overlay-cta">
+            <svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6V2z"/></svg>
+            Poslušaj singl
+          </span>
+        </div>
+      </div>
+      <div class="single-meta">
+        <p class="single-title">Izdajnici i heroji</p>
+        <p class="single-year">2021.</p>
+      </div>
+    </a>
+
+    <a class="single-card" href="https://push.fm/fl/vir9tb7u" target="_blank" rel="noopener noreferrer">
+      <div class="single-cover">
+        <img src="uploads/alaj-volim-ovo-sve-cover.webp" alt="Alaj volim ovo sve" loading="lazy" decoding="async">
+        <div class="single-overlay">
+          <span class="single-overlay-cta">
+            <svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6V2z"/></svg>
+            Poslušaj singl
+          </span>
+        </div>
+      </div>
+      <div class="single-meta">
+        <p class="single-title">Alaj volim ovo sve</p>
+        <p class="single-year">2018.</p>
+      </div>
+    </a>
+
+    <a class="single-card" href="https://push.fm/fl/pvjoz5oc" target="_blank" rel="noopener noreferrer">
+      <div class="single-cover">
+        <img src="uploads/merak-cover.jpg" alt="Merak" loading="lazy" decoding="async">
+        <div class="single-overlay">
+          <span class="single-overlay-cta">
+            <svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6V2z"/></svg>
+            Poslušaj singl
+          </span>
+        </div>
+      </div>
+      <div class="single-meta">
+        <p class="single-title">Merak</p>
+        <p class="single-year">2017.</p>
+      </div>
+    </a>
+
+    <a class="single-card" href="https://push.fm/fl/rcyaqzjz" target="_blank" rel="noopener noreferrer">
+      <div class="single-cover">
+        <img src="uploads/kad-oci-sklopim-cover.webp" alt="Kad oči sklopim" loading="lazy" decoding="async">
+        <div class="single-overlay">
+          <span class="single-overlay-cta">
+            <svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6V2z"/></svg>
+            Poslušaj singl
+          </span>
+        </div>
+      </div>
+      <div class="single-meta">
+        <p class="single-title">Kad oči sklopim</p>
+        <p class="single-year">2016.</p>
+      </div>
+    </a>
+
+    <a class="single-card" href="https://push.fm/fl/pljsdbtw" target="_blank" rel="noopener noreferrer">
+      <div class="single-cover">
+        <img src="uploads/vrijedilo-je-cover.webp" alt="Vrijedilo je" loading="lazy" decoding="async">
+        <div class="single-overlay">
+          <span class="single-overlay-cta">
+            <svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6V2z"/></svg>
+            Poslušaj singl
+          </span>
+        </div>
+      </div>
+      <div class="single-meta">
+        <p class="single-title">Vrijedilo je</p>
+        <p class="single-year">2016.</p>
+      </div>
+    </a>
+
+    <a class="single-card" href="#" target="_blank" rel="noopener noreferrer">
+      <div class="single-cover">
+        <img src="uploads/pola-zivota-cover.jpg" alt="Pola života" loading="lazy" decoding="async">
+        <div class="single-overlay">
+          <span class="single-overlay-cta">
+            <svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6V2z"/></svg>
+            Poslušaj singl
+          </span>
+        </div>
+      </div>
+      <div class="single-meta">
+        <p class="single-title">Pola života</p>
+        <p class="single-year">2016.</p>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="page-footer">
+  <div class="footer-sig-block">
+    <p class="footer-brand">MIROSLAV ŠKORO</p>
+    <img src="uploads/potpis tata.webp" alt="Miroslav Škoro" class="footer-signature" loading="lazy" decoding="async">
+  </div>
+  <div class="footer-social-row">
+    <a class="footer-social" href="https://www.facebook.com/share/1EmM8K2RmQ/" target="_blank" rel="noopener" aria-label="Facebook">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+    </a>
+    <a class="footer-social" href="https://www.instagram.com/miroslav_skoro_official?igsh=MTlrdnY5Y3c5bG5qYQ==" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    </a>
+    <a class="footer-social" href="https://www.tiktok.com/@miroslav.skoro.official?_r=1&amp;_t=ZN-96ShRfe3tRe" target="_blank" rel="noopener" aria-label="TikTok">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+    </a>
+  <a class="footer-social" href="https://youtube.com/playlist?list=PL5o2UcNXEa5mmt5ZpS36lLHGyyTYqUh13&amp;si=RjidFqHubqVrwfvp" target="_blank" rel="noopener" aria-label="YouTube">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="rgba(8,8,8,0.8)"/></svg>
+    </a>
+    <a class="footer-social" href="https://open.spotify.com/artist/5juA5GugEQ3LRByVz1G9oJ?si=rGlrHQDBQ3KgiNSYigfB1A" target="_blank" rel="noopener" aria-label="Spotify">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.622.622 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.622.622 0 1 1-.277-1.215c3.809-.87 7.077-.496 9.712 1.115a.623.623 0 0 1 .207.857zm1.224-2.722a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 0 1-.973-.519.781.781 0 0 1 .519-.972c3.632-1.102 8.147-.568 11.234 1.328a.78.78 0 0 1 .257 1.072zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.937.937 0 1 1-.543-1.793c3.532-1.072 9.404-.865 13.115 1.338a.937.937 0 0 1-.954 1.612z"/></svg>
+    </a>
+    </div>
+  <div class="footer-bottom">
+    <span>© 2026 Miroslav Škoro</span>
+    <span class="footer-sep">|</span>
+    <a class="footer-link-bottom" href="politika-privatnosti.html">Politika privatnosti</a>
+    <span class="footer-sep">|</span>
+    <a class="footer-link-bottom" href="uvjeti-koristenja.html">Uvjeti korištenja</a>
+    <span class="footer-sep">|</span>
+    <a class="footer-link-bottom" href="mailto:nikolina@campus.hr">Booking</a>
+    <span class="footer-sep">|</span>
+    <a class="footer-link-bottom" href="mailto:info@campus.hr">Mediji</a>
+  </div>
+</footer>
+
+<!-- VIDEO MODAL -->
+<div class="modal-backdrop" id="modal" onclick="closeModalOnBackdrop(event)" role="dialog" aria-modal="true" aria-label="Video player">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Zatvori
+    </button>
+    <iframe id="yt-iframe" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+  </div>
+</div>
+
+<script>
+// ─── DRAWER ───
+function openDrawer() {
+  document.getElementById('nav-drawer').classList.add('open');
+  document.getElementById('drawer-backdrop').classList.add('open');
+  document.getElementById('hamburger').classList.add('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded', 'true');
+}
+function closeDrawer() {
+  document.getElementById('nav-drawer').classList.remove('open');
+  document.getElementById('drawer-backdrop').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded', 'false');
+}
+
+// ─── MODAL ───
+let modalLastFocus = null;
+function openModal(url) {
+  if (!url || url.startsWith('VIDEO_URL')) return;
+  modalLastFocus = document.activeElement;
+  document.getElementById('yt-iframe').src = url + '?autoplay=1&rel=0';
+  document.getElementById('modal').classList.add('open');
+  const closeBtn = document.querySelector('#modal .modal-close');
+  if (closeBtn) closeBtn.focus();
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  setTimeout(() => { document.getElementById('yt-iframe').src = ''; }, 400);
+  if (modalLastFocus && typeof modalLastFocus.focus === 'function') modalLastFocus.focus();
+  modalLastFocus = null;
+}
+function closeModalOnBackdrop(e) {
+  if (e.target === document.getElementById('modal')) closeModal();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+
+<script>
+// ─── SCROLL REVEAL ───
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('revealed');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => revealObserver.observe(el));
+</script>
+<script>
+// ─── ACCESSIBILITY: keyboard support for clickable non-interactive elements ───
+document.querySelectorAll('[onclick]').forEach(el => {
+  const tag = el.tagName.toLowerCase();
+  if (tag === 'button' || tag === 'a' || tag === 'input') return;
+  if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+  if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
+  if (!el.hasAttribute('aria-label')) {
+    const heading = el.querySelector('.video-title, .product-name, .panel-title, .arena-title, h1, h2, h3');
+    const img = el.querySelector('img[alt]');
+    const label = heading ? heading.textContent.trim() : (img ? img.getAttribute('alt') : null);
+    if (label) el.setAttribute('aria-label', label);
+  }
+  el.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      el.click();
+    }
+  });
+});
+</script>
+</body>
+</html>

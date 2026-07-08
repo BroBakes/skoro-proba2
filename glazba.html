@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Pregledaj diskografiju Miroslava Škore — albume, singlove i najnovije izdanje uživo iz Arene Zagreb.">
+<link rel="canonical" href="https://skoro.hr/glazba.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Miroslav Škoro">
+<meta property="og:url" content="https://skoro.hr/glazba.html">
+<meta property="og:title" content="Glazba — Miroslav Škoro">
+<meta property="og:description" content="Pregledaj diskografiju Miroslava Škore — albume, singlove i najnovije izdanje uživo iz Arene Zagreb.">
+<meta property="og:image" content="https://skoro.hr/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Glazba — Miroslav Škoro">
+<meta name="twitter:description" content="Pregledaj diskografiju Miroslava Škore — albume, singlove i najnovije izdanje uživo iz Arene Zagreb.">
+<meta name="twitter:image" content="https://skoro.hr/og-image.jpg">
+<title>Glazba — Miroslav Škoro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Barlow+Condensed:wght@300;400;500;600;700&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --red: #C8102E;
+  --red-dim: #9a0c23;
+  --black: #080808;
+  --white: #f4f0ed;
+  --nav-h: 120px;
+}
+
+html { font-size: 16px; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  overflow-x: hidden;
+}
+
+/* grain */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* ─── NAVBAR ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  z-index: 1000;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 40px;
+  background: linear-gradient(to bottom, rgba(8,8,8,0.92) 0%, transparent 100%);
+  transition: background 0.4s;
+}
+nav.scrolled {
+  background: rgba(8,8,8,0.96);
+  backdrop-filter: blur(12px);
+}
+
+.nav-left { display: flex; align-items: center; }
+.nav-right { display: flex; align-items: center; justify-content: flex-end; }
+
+.nav-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-decoration: none;
+  justify-self: center;
+}
+.nav-brand-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 1;
+}
+.nav-signature {
+  height: 28px;
+  width: auto;
+  opacity: 0.88;
+}
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px;
+  background: none;
+  border: none;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: var(--white);
+  transition: transform 0.3s, opacity 0.3s;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* Drawer */
+.drawer-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 1050;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.4s;
+}
+.drawer-backdrop.open { opacity: 1; pointer-events: all; }
+
+.nav-drawer {
+  position: fixed; top: 0; left: 0; bottom: 0;
+  width: 300px;
+  background: var(--black);
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  padding: 120px 48px 48px;
+  gap: 36px;
+  transform: translateX(-100%);
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border-right: 1px solid rgba(244,240,237,0.06);
+}
+.nav-drawer.open { transform: translateX(0); }
+
+.drawer-close {
+  position: absolute; top: 36px; right: 28px;
+  background: none; border: none; cursor: pointer;
+  color: rgba(244,240,237,0.4); font-size: 22px;
+  transition: color 0.2s;
+}
+.drawer-close:hover { color: var(--white); }
+
+.drawer-socials {
+  display: flex;
+  gap: 24px;
+  margin-top: 28px;
+}
+.drawer-socials a {
+  color: rgba(244,240,237,0.45);
+  transition: color 0.2s;
+  display: flex; align-items: center;
+}
+.drawer-socials a:hover { color: var(--red); }
+.drawer-socials svg { width: 20px; height: 20px; }
+
+.drawer-link {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 600;
+  color: rgba(244,240,237,0.65);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  transition: color 0.25s;
+  position: relative;
+  display: inline-block;
+}
+.drawer-link::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 100%;
+  bottom: -4px;
+  height: 1px;
+  background: var(--red);
+  transition: right 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.drawer-link:hover::after, .drawer-link.active::after { right: 0; }
+.drawer-link:hover, .drawer-link.active { color: var(--white); }
+
+/* ─── HERO ERA ─── */
+.hero-era {
+  height: 90vh;
+  min-height: 600px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+}
+
+.hero-era-img {
+  position: absolute;
+  inset: 0;
+  background: url('uploads/480322221_1184341556387507_883197469856329022_n.webp') center center / cover no-repeat;
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.hero-era:hover .hero-era-img { transform: scale(1.04); }
+
+.hero-era-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(8,8,8,0.85) 0%,
+    rgba(8,8,8,0.3) 40%,
+    rgba(8,8,8,0.05) 70%,
+    transparent 100%
+  );
+  transition: background 0.4s;
+}
+.hero-era:hover .hero-era-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(8,8,8,0.92) 0%,
+    rgba(8,8,8,0.4) 40%,
+    rgba(8,8,8,0.1) 70%,
+    transparent 100%
+  );
+}
+
+.hero-era-content {
+  position: relative;
+  z-index: 5;
+  padding: 0 64px 64px;
+  max-width: 860px;
+}
+
+.era-badge {
+  display: inline-block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--red);
+  padding: 5px 12px;
+  margin-bottom: 20px;
+}
+
+.hero-era-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 4.5vw, 64px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--white);
+  text-wrap: pretty;
+  margin-bottom: 24px;
+  letter-spacing: 0.01em;
+}
+
+.hero-era-year {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(244,240,237,0.45);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero-era-year::before {
+  content: '';
+  display: inline-block;
+  width: 32px;
+  height: 1px;
+  background: var(--red);
+}
+
+.hero-era-arrow {
+  position: absolute;
+  bottom: 64px;
+  right: 64px;
+  z-index: 5;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(244,240,237,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s, background 0.3s;
+}
+.hero-era:hover .hero-era-arrow {
+  border-color: var(--red);
+  background: var(--red);
+}
+.hero-era-arrow svg { width: 18px; height: 18px; }
+
+/* ─── SECTION DIVIDER ─── */
+.section-divider {
+  display: flex;
+  align-items: center;
+  padding: 56px 64px 40px;
+  gap: 20px;
+}
+.section-divider-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(244,240,237,0.3);
+  white-space: nowrap;
+}
+.section-divider-line {
+  flex: 1;
+  height: 1px;
+  background: rgba(244,240,237,0.08);
+}
+
+/* ─── ERA GRID ─── */
+.era-grid {
+  padding: 0 64px 96px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto;
+  gap: 3px;
+}
+
+/* Era tile base */
+.era-tile {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: #111;
+  transition: box-shadow 0.4s ease, z-index 0s;
+}
+.era-tile:hover {
+  box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+  z-index: 2;
+}
+
+.era-tile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.5s;
+}
+
+/* Older eras: desaturated */
+.era-tile.era-old .era-tile-img {
+  filter: grayscale(85%) contrast(1.05);
+}
+.era-tile.era-mid .era-tile-img {
+  filter: grayscale(45%) contrast(1.05);
+}
+.era-tile.era-recent .era-tile-img {
+  filter: grayscale(0%);
+}
+
+.era-tile:hover .era-tile-img {
+  transform: scale(1.06);
+  filter: grayscale(0%) !important;
+}
+
+.era-tile-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8,8,8,0.85) 0%, rgba(8,8,8,0.1) 50%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.era-tile:hover .era-tile-overlay { opacity: 1; }
+
+.era-tile-content {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 20px 22px;
+  transform: translateY(8px);
+  opacity: 0;
+  transition: opacity 0.4s, transform 0.4s;
+}
+.era-tile:hover .era-tile-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.era-tile-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(14px, 1.4vw, 20px);
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 4px;
+  text-wrap: pretty;
+}
+.era-tile-year {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(244,240,237,0.55);
+}
+.era-tile-year span {
+  color: var(--red);
+  margin-right: 6px;
+}
+
+/* Placeholder tile bg */
+.era-tile-placeholder {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── GRID LAYOUT: asymmetrical ─── */
+/* Row 1: three equal — newest albums */
+.tile-9  { grid-column: 1 / 5;  grid-row: 1; height: 380px; }
+.tile-10 { grid-column: 5 / 9;  grid-row: 1; height: 380px; }
+.tile-11 { grid-column: 9 / 13; grid-row: 1; height: 380px; }
+
+/* Row 2: large left (7col), two right stacked (5col) */
+.tile-1 { grid-column: 1 / 8; grid-row: 2; height: 520px; }
+.tile-2 { grid-column: 8 / 13; grid-row: 2; height: 254px; align-self: start; }
+.tile-3 { grid-column: 8 / 13; grid-row: 2; height: 254px; align-self: end; margin-top: 263px; }
+
+/* Row 3: three even cols */
+.tile-12 { grid-column: 1 / 5;  grid-row: 3; height: 380px; }
+.tile-4  { grid-column: 5 / 9;  grid-row: 3; height: 380px; }
+.tile-5  { grid-column: 9 / 13; grid-row: 3; height: 380px; }
+
+/* Row 4: three even cols */
+.tile-6 { grid-column: 1 / 5;  grid-row: 4; height: 440px; }
+.tile-7 { grid-column: 5 / 9;  grid-row: 4; height: 440px; }
+.tile-8 { grid-column: 9 / 13; grid-row: 4; height: 440px; }
+
+/* ─── PLACEHOLDER GRADIENTS ─── */
+.ph-1 { background: linear-gradient(135deg, #0d0d14 0%, #1a1020 50%, #0a0a0d 100%); }
+.ph-2 { background: linear-gradient(135deg, #100a08 0%, #1e100c 50%, #0d0808 100%); }
+.ph-3 { background: linear-gradient(135deg, #081008 0%, #0e1a0e 50%, #080d08 100%); }
+.ph-4 { background: linear-gradient(200deg, #12100a 0%, #1e1a0e 50%, #0d0c08 100%); }
+.ph-5 { background: linear-gradient(220deg, #0a0810 0%, #14101e 50%, #080a0d 100%); }
+.ph-6 { background: linear-gradient(160deg, #100808 0%, #1a0e0e 50%, #0d0808 100%); }
+.ph-7 { background: linear-gradient(180deg, #080a10 0%, #0e1018 50%, #080808 100%); }
+
+.ph-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(244,240,237,0.12);
+  text-align: center;
+  padding: 16px;
+  border: 1px solid rgba(244,240,237,0.05);
+}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.reveal.revealed { opacity: 1; transform: translateY(0); }
+
+/* ─── FOOTER ─── */
+.page-footer {
+  background: #0d0d0d;
+  border-top: 1px solid rgba(244,240,237,0.06);
+  padding: 48px 40px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.footer-sig-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(244,240,237,0.3);
+  margin-bottom: 6px;
+}
+.footer-signature {
+  height: 34px;
+  width: auto;
+  opacity: 0.45;
+}
+
+.footer-social-row {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 24px;
+}
+.footer-social {
+  color: rgba(244,240,237,0.35);
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+}
+.footer-social:hover { color: var(--red); }
+.footer-social svg { width: 20px; height: 20px; }
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(244,240,237,0.6);
+}
+.footer-sep { opacity: 0.4; }
+.footer-link-bottom {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(244,240,237,0.6);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-link-bottom:hover { color: var(--red); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .era-grid { padding: 0 32px 64px; }
+  .tile-1 { grid-column: 1 / 8; height: 400px; }
+  .tile-2 { height: 196px; }
+  .tile-3 { height: 196px; margin-top: 201px; }
+  .tile-4, .tile-5, .tile-12 { height: 280px; }
+  .tile-7 { height: 340px; }
+  .tile-8 { height: 340px; }
+  .tile-6 { height: 340px; }
+}
+
+@media (max-width: 768px) {
+  nav {
+    padding: 0 16px;
+  }
+
+  :root { --nav-h: 72px; }
+
+  .nav-brand-text { font-size: 17px; letter-spacing: 0.12em; }
+  .nav-signature { height: 22px; }
+
+  /* Mobile menu: fullscreen overlay like index.html */
+  .drawer-backdrop { display: none; }
+  .nav-drawer {
+    width: 100%;
+    right: 0;
+    background: rgba(8,8,8,0.98);
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    border-right: none;
+    transform: translateY(-100%);
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .nav-drawer.open { transform: translateY(0); }
+  .drawer-close { top: 24px; right: 24px; font-size: 22px; }
+  .drawer-link {
+    font-size: 22px;
+    color: rgba(244,240,237,0.85);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+  .drawer-link:hover, .drawer-link.active { color: var(--white); }
+  .drawer-socials { margin-top: 16px; gap: 28px; }
+  .drawer-socials svg { width: 22px; height: 22px; }
+  .section-divider { padding: 40px 24px 28px; }
+
+  .era-grid {
+    grid-template-columns: 1fr 1fr;
+    padding: 0 16px 48px;
+    gap: 8px;
+  }
+
+  .era-tile,
+  .tile-1, .tile-2, .tile-3, .tile-4,
+  .tile-5, .tile-6, .tile-7, .tile-8,
+  .tile-9, .tile-10, .tile-11, .tile-12 {
+    grid-column: auto;
+    grid-row: auto;
+    height: 48vw;
+    margin-top: 0;
+    align-self: auto;
+  }
+  /* Singlovi spans both columns, ABOVE the first two tiles */
+  .tile-11 { grid-column: 1 / -1; height: 56vw; order: -1; }
+
+  .hero-era-content { padding: 0 28px 40px; }
+  .hero-era-arrow { bottom: 40px; right: 28px; }
+  .hero-era-title { font-size: 26px; }
+  .footer-brand { margin-bottom: 4px; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Početna",
+      "item": "https://skoro.hr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Glazba",
+      "item": "https://skoro.hr/glazba.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- DRAWER BACKDROP -->
+<div class="drawer-backdrop" id="drawer-backdrop" onclick="closeDrawer()"></div>
+
+<!-- NAV DRAWER -->
+<div class="nav-drawer" id="nav-drawer">
+  <button class="drawer-close" onclick="closeDrawer()">&#x2715;</button>
+  <a class="drawer-link" href="index.html">Naslovnica</a>
+  <a class="drawer-link active" href="glazba.html">Glazba</a>
+  <a class="drawer-link" href="koncerti.html">Koncerti</a>
+  <a class="drawer-link" href="merch.html">Trgovina</a>
+  <a class="drawer-link" href="mailto:info@campus.hr">Kontakt</a>
+  <div class="drawer-socials">
+    <a href="https://www.facebook.com/share/1EmM8K2RmQ/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+    <a href="https://www.instagram.com/miroslav_skoro_official?igsh=MTlrdnY5Y3c5bG5qYQ==" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+    <a href="https://www.tiktok.com/@miroslav.skoro.official?_r=1&amp;_t=ZN-96ShRfe3tRe" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg></a>
+    <a href="https://youtube.com/playlist?list=PL5o2UcNXEa5mmt5ZpS36lLHGyyTYqUh13&amp;si=RjidFqHubqVrwfvp" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="rgba(8,8,8,0.8)"/></svg></a>
+    <a href="https://open.spotify.com/artist/5juA5GugEQ3LRByVz1G9oJ?si=rGlrHQDBQ3KgiNSYigfB1A" target="_blank" rel="noopener" aria-label="Spotify"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.622.622 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.622.622 0 1 1-.277-1.215c3.809-.87 7.077-.496 9.712 1.115a.623.623 0 0 1 .207.857zm1.224-2.722a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 0 1-.973-.519.781.781 0 0 1 .519-.972c3.632-1.102 8.147-.568 11.234 1.328a.78.78 0 0 1 .257 1.072zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.937.937 0 1 1-.543-1.793c3.532-1.072 9.404-.865 13.115 1.338a.937.937 0 0 1-.954 1.612z"/></svg></a>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-left">
+    <button class="hamburger" id="hamburger" onclick="openDrawer()" aria-label="Otvori izbornik" aria-expanded="false" aria-controls="nav-drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <a class="nav-brand" href="index.html">
+    <span class="nav-brand-text">MIROSLAV ŠKORO</span>
+    <img src="uploads/potpis tata.webp" alt="Miroslav Škoro" class="nav-signature" loading="eager" fetchpriority="high">
+  </a>
+  <div class="nav-right"></div>
+</nav>
+
+<!-- ─── HERO ERA ─── -->
+<a class="hero-era" href="arena-zagreb-2024.html" aria-label="Arena Zagreb 2024">
+  <div class="hero-era-img"></div>
+  <div class="hero-era-overlay"></div>
+  <div class="hero-era-content">
+    <span class="era-badge">Najnovije</span>
+    <h1 class="hero-era-title">Sve poštivam, svoje uživam<br>Arena Zagreb</h1>
+    <p class="hero-era-year">28. 12. 2024.</p>
+  </div>
+  <div class="hero-era-arrow">
+    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="3" y1="9" x2="15" y2="9"/>
+      <polyline points="10 4 15 9 10 14"/>
+    </svg>
+  </div>
+</a>
+
+<!-- ─── ERA GRID ─── -->
+<div class="section-divider reveal">
+  <span class="section-divider-label">Diskografija</span>
+  <div class="section-divider-line"></div>
+  <span class="section-divider-label">1990. — 2026.</span>
+</div>
+
+<div class="era-grid">
+
+  <!-- Tile 9: Putujem sam 2014 -->
+  <a class="era-tile tile-9 era-mid reveal" href="putujem-sam.html" style="transition-delay:0.05s">
+    <img class="era-tile-img" src="uploads/chatgpt-0515-1003.webp" alt="Putujem sam" loading="lazy" decoding="async">
+    <div class="era-tile-overlay"></div>
+    <div class="era-tile-content">
+      <p class="era-tile-title">Putujem sam</p>
+      <p class="era-tile-year"><span>—</span> 2014.</p>
+    </div>
+  </a>
+
+  <!-- Tile 10: Hrvatski Božić 2015 -->
+  <a class="era-tile tile-10 era-mid reveal" href="hrvatski-bozic.html" style="transition-delay:0.1s">
+    <img class="era-tile-img" src="uploads/chatgpt-0515-1011.webp" alt="Hrvatski Božić" loading="lazy" decoding="async">
+    <div class="era-tile-overlay"></div>
+    <div class="era-tile-content">
+      <p class="era-tile-title">Hrvatski Božić</p>
+      <p class="era-tile-year"><span>—</span> 2015.</p>
+    </div>
+  </a>
+
+  <!-- Tile 11: Singlovi -->
+  <a class="era-tile tile-11 era-recent reveal" href="singlovi.html" style="transition-delay:0.15s">
+    <img class="era-tile-img" src="uploads/chatgpt-0515-1014.webp" alt="Singlovi" loading="lazy" decoding="async">
+    <div class="era-tile-overlay"></div>
+    <div class="era-tile-content">
+      <p class="era-tile-title">Singlovi</p>
+      <p class="era-tile-year"><span>—</span> 2016.–danas</p>
+    </div>
+  </a>
+
+  <!-- Tile 1: Moje boje -->
+  <a class="era-tile tile-1 era-mid reveal" href="moje-boje.html" style="transition-delay:0.05s">
+    <img class="era-tile-img" src="uploads/chatgpt-0515-1002.webp" alt="Moje boje" loading="lazy" decoding="async">
+    <div class="era-tile-overlay"></div>
+    <div class="era-tile-content">
+      <p class="era-tile-title">Moje boje</p>
+      <p class="era-tile-year"><span>—</span> 2008.</p>
+    </div>
+  </a>
+
+  <!-- Tile 2: Svetinja 2005 -->
+  <a class="era-tile tile-2 era-mid reveal" href="svetinja.html" style="transition-delay:0.1s">
+    <img class="era-tile-img" src="uploads/chatgpt-0515-1000.webp" alt="Svetinja" loading="lazy" decoding="async">
+    <div class="era-tile-overlay"></div>
+    <div class="era-tile-content">
+      <p class="era-tile-title">Svetinja</p>
+      <p class="era-tile-year"><span>—</span> 2005.</p>
+    </div>
+  </a>
+
+  <!-- Tile 3: Milo moje -->
+  <a class="era-tile tile-3 era-mid reveal" href="milo-moje.html" style="transition-delay:0.15s">
+    <img class="era-tile-img" src="uploads/chatgpt-0515-0957.webp" alt="Milo moje" loading="lazy" decoding="async">
+    <div class="era-tile-overlay"></div>
+    <div class="era-tile-content">
+      <p class="era-tile-title">Milo moje</p>
+      <p class="era-tile-year"><span>—</span> 2003.</p>
+    </div>
+  </a>
+
+  <!-- Tile 12: Slagalica 2001 -->
+  <a class="era-tile tile-12 era-old reveal" href="slagalica.html" style="transition-delay:0.05s">
+    <img class="era-tile-img" src="uploads/chatgpt-0518-0353.webp" alt="Slagalica" loading="lazy" decoding="async">
+    <div class="era-tile-overlay"></div>
+    <div class="era-tile-content">
+      <p class="era-tile-title">Slagalica</p>
+      <p class="era-tile-year"><span>—</span> 2001.</p>
+    </div>
+  </a>
+
+  <!-- Tile 4 -->
+  <a class="era-tile tile-4 era-old reveal" href="ptica-samica.html" style="transition-delay:0.1s">
+    <img class="era-tile-img" src="uploads/chatgpt-0515-0952.webp" alt="Ptica samica" loading="lazy" decoding="async">
+    <div class="era-tile-overlay"></div>
+    <div class="era-tile-content">
+      <p class="era-tile-title">Ptica samica</p>
+      <p class="era-tile-year"><span>—</span> 1999.</p>
+    </div>
+  </a>
+
+  <!-- Tile 5 -->
+  <a class="era-tile tile-5 era-old reveal" href="miroslav-skoro-uzivo.html" style="transition-delay:0.15s">
+    <img class="era-tile-img" src="uploads/chatgpt-0515-0943.webp" alt="Miroslav Škoro, uživo" loading="lazy" decoding="async">
+    <div class="era-tile-overlay"></div>
+    <div class="era-tile-content">
+      <p class="era-tile-title">Miroslav Škoro, uživo</p>
+      <p class="era-tile-year"><span>—</span> 1998.</p>
+    </div>
+  </a>
+
+  <!-- Tile 6 -->
+  <a class="era-tile tile-6 era-old reveal" href="sitan-vez.html" style="transition-delay:0.2s">
+    <img class="era-tile-img" src="uploads/chatgpt-0515-0935.webp" alt="Sitan vez" loading="lazy" decoding="async">
+    <div class="era-tile-overlay"></div>
+    <div class="era-tile-content">
+      <p class="era-tile-title">Sitan vez</p>
+      <p class="era-tile-year"><span>—</span> 1996.</p>
+    </div>
+  </a>
+
+  <!-- Tile 7 -->
+  <a class="era-tile tile-7 era-old reveal" href="miroslav-skoro-i-ravnica.html" style="transition-delay:0.1s">
+    <img class="era-tile-img" src="uploads/chatgpt-0515-0938.webp" alt="Miroslav Škoro i Ravnica" loading="lazy" decoding="async">
+    <div class="era-tile-overlay"></div>
+    <div class="era-tile-content">
+      <p class="era-tile-title">Miroslav Škoro i Ravnica</p>
+      <p class="era-tile-year"><span>—</span> 1993.</p>
+    </div>
+  </a>
+
+  <!-- Tile 8 -->
+  <a class="era-tile tile-8 era-old reveal" href="ne-dirajte-mi-ravnicu.html" style="transition-delay:0.15s">
+    <img class="era-tile-img" src="uploads/0a4f0914-d699-44e0-ac9b-fe13ec4e69e2.webp" alt="Ne dirajte mi ravnicu" loading="lazy" decoding="async">
+    <div class="era-tile-overlay"></div>
+    <div class="era-tile-content">
+      <p class="era-tile-title">Ne dirajte mi ravnicu</p>
+      <p class="era-tile-year"><span>—</span> 1992.</p>
+    </div>
+  </a>
+
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer class="page-footer">
+  <div class="footer-sig-block">
+    <p class="footer-brand">MIROSLAV ŠKORO</p>
+    <img src="uploads/potpis tata.webp" alt="Miroslav Škoro" class="footer-signature" loading="lazy" decoding="async">
+  </div>
+  <div class="footer-social-row">
+    <a class="footer-social" href="https://www.facebook.com/share/1EmM8K2RmQ/" target="_blank" rel="noopener" aria-label="Facebook">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+    </a>
+    <a class="footer-social" href="https://www.instagram.com/miroslav_skoro_official?igsh=MTlrdnY5Y3c5bG5qYQ==" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    </a>
+    <a class="footer-social" href="https://www.tiktok.com/@miroslav.skoro.official?_r=1&amp;_t=ZN-96ShRfe3tRe" target="_blank" rel="noopener" aria-label="TikTok">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+    </a>
+  <a class="footer-social" href="https://youtube.com/playlist?list=PL5o2UcNXEa5mmt5ZpS36lLHGyyTYqUh13&amp;si=RjidFqHubqVrwfvp" target="_blank" rel="noopener" aria-label="YouTube">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="rgba(8,8,8,0.8)"/></svg>
+    </a>
+    <a class="footer-social" href="https://open.spotify.com/artist/5juA5GugEQ3LRByVz1G9oJ?si=rGlrHQDBQ3KgiNSYigfB1A" target="_blank" rel="noopener" aria-label="Spotify">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.622.622 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.622.622 0 1 1-.277-1.215c3.809-.87 7.077-.496 9.712 1.115a.623.623 0 0 1 .207.857zm1.224-2.722a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 0 1-.973-.519.781.781 0 0 1 .519-.972c3.632-1.102 8.147-.568 11.234 1.328a.78.78 0 0 1 .257 1.072zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.937.937 0 1 1-.543-1.793c3.532-1.072 9.404-.865 13.115 1.338a.937.937 0 0 1-.954 1.612z"/></svg>
+    </a>
+    </div>
+  <div class="footer-bottom">
+    <span>© 2026 Miroslav Škoro</span>
+    <span class="footer-sep">|</span>
+    <a class="footer-link-bottom" href="politika-privatnosti.html">Politika privatnosti</a>
+    <span class="footer-sep">|</span>
+    <a class="footer-link-bottom" href="uvjeti-koristenja.html">Uvjeti korištenja</a>
+    <span class="footer-sep">|</span>
+    <a class="footer-link-bottom" href="mailto:nikolina@campus.hr">Booking</a>
+    <span class="footer-sep">|</span>
+    <a class="footer-link-bottom" href="mailto:info@campus.hr">Mediji</a>
+  </div>
+</footer>
+
+<script>
+// ─── NAVBAR SCROLL ───
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+// ─── DRAWER ───
+function openDrawer() {
+  document.getElementById('nav-drawer').classList.add('open');
+  document.getElementById('drawer-backdrop').classList.add('open');
+  document.getElementById('hamburger').classList.add('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded', 'true');
+}
+function closeDrawer() {
+  document.getElementById('nav-drawer').classList.remove('open');
+  document.getElementById('drawer-backdrop').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded', 'false');
+}
+
+// ─── SCROLL REVEAL ───
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('revealed');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => revealObserver.observe(el));
+</script>
+<script>
+// ─── ACCESSIBILITY: keyboard support for clickable non-interactive elements ───
+document.querySelectorAll('[onclick]').forEach(el => {
+  const tag = el.tagName.toLowerCase();
+  if (tag === 'button' || tag === 'a' || tag === 'input') return;
+  if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+  if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
+  if (!el.hasAttribute('aria-label')) {
+    const heading = el.querySelector('.video-title, .product-name, .panel-title, .arena-title, h1, h2, h3');
+    const img = el.querySelector('img[alt]');
+    const label = heading ? heading.textContent.trim() : (img ? img.getAttribute('alt') : null);
+    if (label) el.setAttribute('aria-label', label);
+  }
+  el.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      el.click();
+    }
+  });
+});
+</script>
+</body>
+</html>
